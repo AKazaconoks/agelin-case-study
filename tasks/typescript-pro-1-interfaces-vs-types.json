@@ -1,0 +1,30 @@
+{
+  "id": "typescript-pro-1-interfaces-vs-types",
+  "category": "typescript-pro",
+  "source_url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+  "title": "Interfaces vs Types in TypeScript",
+  "prompt": "What is the difference between these statements (`interface` vs `type`) in TypeScript?\n\n```ts\ninterface X {\n    a: number\n    b: string\n}\n\ntype X = {\n    a: number\n    b: string\n};\n```",
+  "metadata": { "agent": "typescript-pro" },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(declaration\\s+merging|merged\\s+declarations|merge(d)?\\s+(multiple\\s+)?declarations)", "flags": "i" },
+          { "kind": "regex", "pattern": "interfaces?\\s+(can\\s+)?(be\\s+)?(re-?opened|extended|augmented)", "flags": "i" },
+          { "kind": "regex", "pattern": "interface[s]?\\s+(are|is)\\s+open", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "type\\s+alias(es)?\\s+can\\s+(introduce|name|represent|be\\s+used\\s+for)", "flags": "i" },
+          { "kind": "regex", "pattern": "(union|intersection|primitive|tuple)\\s+types?", "flags": "i" },
+          { "kind": "regex", "pattern": "type\\s+alias(es)?\\s+(cannot|can't)\\s+(be\\s+)?(re-?opened|merged|extended)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

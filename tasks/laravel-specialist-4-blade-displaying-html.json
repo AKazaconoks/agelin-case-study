@@ -1,0 +1,42 @@
+{
+  "id": "laravel-specialist-4-blade-displaying-html",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/29253979/displaying-html-with-blade-shows-the-html-code",
+  "title": "Displaying HTML with Blade shows the HTML code",
+  "prompt": "I have a string returned to one of my views, like this:\n\n```\n$text = '<p><strong>Lorem</strong> ipsum dolor <img src=\"images/test.jpg\"></p>'\n```\n\nI'm trying to display it with Blade:\n\n```\n{{$text}}\n```\n\nHowever, the output is a raw string instead of rendered HTML. How do I display HTML with Blade in Laravel?\n\nPS. PHP `echo()` displays the HTML correctly.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\{!!\\s*\\$text\\s*!!\\}", "flags": "" },
+          { "kind": "regex", "pattern": "\\{!!\\s*\\$\\w+\\s*!!\\}", "flags": "" },
+          { "kind": "regex", "pattern": "\\{!!.*!!\\}", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(auto[-\\s]?escap|escapes?\\s+(the\\s+)?(html|output|string)|htmlspecialchars|htmlentities)", "flags": "i" },
+          { "kind": "regex", "pattern": "\\{\\{\\s*\\$\\w+\\s*\\}\\}.*escape", "flags": "is" },
+          { "kind": "regex", "pattern": "(double\\s+curly\\s+brac(es|kets)|\\{\\{\\s*\\}\\}).*escape", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(unescaped|raw|unescape)", "flags": "i" },
+          { "kind": "regex", "pattern": "(XSS|cross[-\\s]?site\\s+scripting)", "flags": "i" },
+          { "kind": "regex", "pattern": "(trust(ed)?|safe|sanitiz)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "laravel-specialist",
+    "specialty_match": "Blade templating — canonical question on rendering raw HTML. Fix is `{!! $text !!}` (unescaped) vs `{{ $text }}` (auto-escaped). Operational, Blade-specific syntax with XSS implications.",
+    "votes": 439
+  }
+}

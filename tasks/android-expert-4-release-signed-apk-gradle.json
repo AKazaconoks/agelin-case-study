@@ -1,0 +1,39 @@
+{
+  "id": "so-18328730-release-signed-apk-gradle",
+  "category": "android-expert",
+  "source_url": "https://stackoverflow.com/questions/18328730/how-to-create-a-release-signed-apk-file-using-gradle",
+  "title": "How to create a release signed apk file using Gradle?",
+  "prompt": "I would like to have my Gradle build to create a release signed apk file using Gradle.\n\nI'm not sure if the code is correct or if I'm missing a parameter when doing `gradle build`?\n\nThis is some of the code in my `build.gradle`/`build.gradle.kts` file:\n\n```\nandroid {\n    ...\n    signingConfigs {\n        release {\n            storeFile(file(\"release.keystore\"))\n            storePassword(\"******\")\n            keyAlias(\"******\")\n            keyPassword(\"******\")\n        }\n    }\n}\n```\n\nThe Gradle build finishes *SUCCESSFUL*, and in my `build/apk` folder I only see the `...-release-unsigned.apk` and `...-debug-unaligned.apk` files.\n\nAny suggestions on how to solve this?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "buildTypes", "flags": "" },
+          { "kind": "regex", "pattern": "build\\s+types", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "signingConfig\\s*[= ]\\s*signingConfigs\\.release", "flags": "" },
+          { "kind": "regex", "pattern": "signingConfig\\s+signingConfigs\\.release", "flags": "" },
+          { "kind": "regex", "pattern": "(attach|assign|reference|set|apply)\\w*\\s+(the\\s+)?signingConfig", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "assembleRelease", "flags": "" },
+          { "kind": "regex", "pattern": "gradle(w)?\\s+(:?app:)?assembleRelease", "flags": "i" },
+          { "kind": "regex", "pattern": "(release|signed)\\s+apk", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "android-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

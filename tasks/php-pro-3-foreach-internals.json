@@ -1,0 +1,40 @@
+{
+  "id": "php-pro-3-foreach-internals",
+  "category": "php-pro",
+  "source_url": "https://stackoverflow.com/questions/10057671/how-does-php-foreach-actually-work",
+  "title": "How does PHP 'foreach' actually work?",
+  "prompt": "Let me prefix this by saying that I know what `foreach` is, does and how to use it. This question concerns how it works under the bonnet, and I don't want any answers along the lines of \"this is how you loop an array with `foreach`\".\n\n---\n\nFor a long time I assumed that `foreach` worked with the array itself. Then I found many references to the fact that it works with a *copy* of the array, and I have since assumed this to be the end of the story. But I recently got into a discussion on the matter, and after a little experimentation found that this was not in fact 100% true.\n\nLet me show what I mean. For the following test cases, we will be working with the following array:\n\n```\n$array = array(1, 2, 3, 4, 5);\n```\n\nTest case 1:\n\n```\nforeach ($array as $item) {\n  echo \"$item\\n\";\n  $array[] = $item;\n}\nprint_r($array);\n\n/* Output in loop:    1 2 3 4 5\n   $array after loop: 1 2 3 4 5 1 2 3 4 5 */\n```\n\nThis clearly shows that we are not working directly with the source array - otherwise the loop would continue forever, since we are constantly pushing items onto the array during the loop. But just to be sure this is the case:\n\nTest case 2:\n\n```\nforeach ($array as $key => $item) {\n  $array[$key + 1] = $item + 2;\n  echo \"$item\\n\";\n}\n\nprint_r($array);\n\n/* Output in loop:    1 2 3 4 5\n   $array after loop: 1 3 4 5 6 7 */\n```\n\nThis backs up our initial conclusion, we are working with a copy of the source array during the loop, otherwise we would see the modified values during the loop. *But...*\n\nIf we look in the [manual](http://php.net/manual/en/control-structures.foreach.php), we find this statement:\n\n> When foreach first starts executing, the internal array pointer is automatically reset to the first element of the array.\n\nRight... this seems to suggest that `foreach` relies on the array pointer of the source array. But we've just proved that we're *not working with the source array*, right? Well, not entirely.\n\nTest case 3:\n\n```\n// Move the array pointer on one to make sure it doesn't affect the loop\nvar_dump(each($array));\n\nforeach ($array as $item) {\n  echo \"$item\\n\";\n}\n\nvar_dump(each($array));\n\n/* Output\n  array(4) {\n    [1]=>\n    int(1)\n    [\"value\"]=>\n    int(1)\n    [0]=>\n    int(0)\n    [\"key\"]=>\n    int(0)\n  }\n  1\n  2\n  3\n  4\n  5\n  bool(false)\n*/\n```\n\nSo, despite the fact that we are not working directly with the source array, we are working directly with the source array pointer - the fact that the pointer is at the end of the array at the end of the loop shows this. Except this can't be true - if it was, then test case 1 would loop forever.\n\nThe PHP manual also states:\n\n> As foreach relies on the internal array pointer changing it within the loop may lead to unexpected behavior.\n\nWell, let's find out what that \"unexpected behavior\" is (technically, any behavior is unexpected since I no longer know what to expect).\n\nTest case 4:\n\n```\nforeach ($array as $key => $item) {\n  echo \"$item\\n\";\n  each($array);\n}\n\n/* Output: 1 2 3 4 5 */\n```\n\nTest case 5:\n\n```\nforeach ($array as $key => $item) {\n  echo \"$item\\n\";\n  reset($array);\n}\n\n/* Output: 1 2 3 4 5 */\n```\n\n...nothing that unexpected there, in fact it seems to support the \"copy of source\" theory.\n\n---\n\n**The Question**\n\nWhat is going on here? My C-fu is not good enough for me to able to extract a proper conclusion simply by looking at the PHP source code, I would appreciate it if someone could translate it into English for me.\n\nIt seems to me that `foreach` works with a *copy* of the array, but sets the array pointer of the source array to the end of the array after the loop.\n\n- Is this correct and the whole story?\n- If not, what is it really doing?\n- Is there any situation where using functions that adjust the array pointer (`each()`, `reset()` et al.) during a `foreach` could affect the outcome of the loop?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(copy[- ]on[- ]write|COW|refcount|reference\\s+count)", "flags": "i" },
+          { "kind": "regex", "pattern": "(zval|hashtable|HashTable|HashPosition)", "flags": "" },
+          { "kind": "regex", "pattern": "(duplicat(e|ion)|copies?\\s+(the\\s+)?(array|hashtable))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(internal\\s+(array\\s+)?pointer)", "flags": "i" },
+          { "kind": "regex", "pattern": "(by[- ]reference|by[- ]value|&\\s*\\$)", "flags": "i" },
+          { "kind": "regex", "pattern": "(reset\\s*\\(|each\\s*\\(|current\\s*\\(|next\\s*\\()", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(PHP\\s*[57]|version\\s*[57])", "flags": "i" },
+          { "kind": "regex", "pattern": "(modif(y|ied|ication)|chang(e|ed|ing))\\s+.{0,40}(during|inside|within)\\s+.{0,20}(loop|foreach)", "flags": "i" },
+          { "kind": "regex", "pattern": "(separ(ate|ation)|own\\s+copy|shallow\\s+copy)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "php-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

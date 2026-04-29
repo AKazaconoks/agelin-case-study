@@ -1,0 +1,39 @@
+{
+  "id": "so-3508605-transition-height-auto",
+  "category": "case-study",
+  "metadata": {
+    "agent": "css-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/3508605/how-can-i-transition-height-0-to-height-auto-using-css",
+  "title": "How can I transition height: 0; to height: auto; using CSS?",
+  "prompt": "I am trying to make a `<ul>` slide down using CSS transitions.\n\nThe `<ul>` starts off at `height: 0;`. On hover, the height is set to `height:auto;`. However, this is causing it to simply appear, *not* transition,\n\nIf I do it from `height: 40px;` to `height: auto;`, then it will slide up to `height: 0;`, and then suddenly jump to the correct height.\n\nHow else could I do this without using JavaScript?\n\n```css\n#child0 {\n  height: 0;\n  overflow: hidden;\n  background-color: #dedede;\n  -moz-transition: height 1s ease;\n  -webkit-transition: height 1s ease;\n  -o-transition: height 1s ease;\n  transition: height 1s ease;\n}\n#parent0:hover #child0 {\n  height: auto;\n}\n#child40 {\n  height: 40px;\n  overflow: hidden;\n  background-color: #dedede;\n  -moz-transition: height 1s ease;\n  -webkit-transition: height 1s ease;\n  -o-transition: height 1s ease;\n  transition: height 1s ease;\n}\n#parent40:hover #child40 {\n  height: auto;\n}\nh1 {\n  font-weight: bold;\n}\n```\n\n```html\nThe only difference between the two snippets of CSS is one has height: 0, the other height: 40.\n<hr>\n<div id=\"parent0\">\n  <h1>Hover me (height: 0)</h1>\n  <div id=\"child0\">Some content\n    <br>Some content\n    <br>Some content\n    <br>Some content\n    <br>Some content\n    <br>Some content\n    <br>\n  </div>\n</div>\n<hr>\n<div id=\"parent40\">\n  <h1>Hover me (height: 40)</h1>\n  <div id=\"child40\">Some content\n    <br>Some content\n    <br>Some content\n    <br>Some content\n    <br>Some content\n    <br>Some content\n    <br>\n  </div>\n</div>\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "max-height", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(transition|animate)s?\\s+(on\\s+|the\\s+)?max-height", "flags": "i" },
+          { "kind": "regex", "pattern": "transition\\s*:\\s*max-height", "flags": "i" },
+          { "kind": "regex", "pattern": "max-height[^\\n]{0,80}(transition|s\\s+ease)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(auto|intrinsic|computed)\\s+(height|value)\\s+(can(not|'t)|is\\s+not|isn'?t)\\s+(be\\s+)?(transition|animate|interpolat)", "flags": "i" },
+          { "kind": "regex", "pattern": "(can(not|'t)|do\\s+not|don'?t|won'?t|will\\s+not)\\s+(transition|animate|interpolat).*auto", "flags": "i" },
+          { "kind": "regex", "pattern": "(bigger|larger|greater)\\s+than", "flags": "i" },
+          { "kind": "regex", "pattern": "(value\\s+(on|for)\\s+max-height|set\\s+(a\\s+)?(value|max-height))", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "so-5266152-how-to-exit-node",
+  "category": "node-specialist",
+  "source_url": "https://stackoverflow.com/questions/5266152/how-to-exit-in-node-js",
+  "title": "How to exit in Node.js",
+  "prompt": "What is the command that is used to exit? (i.e terminate the Node.js process)",
+  "metadata": {
+    "agent": "node-specialist",
+    "score": 2375,
+    "accepted_answer_id": 5266239
+  },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "process\\.exit\\s*\\(", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "process\\.exit\\s*\\(\\s*1\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "(failure|non[- ]zero|error)\\s+(code|exit)", "flags": "i" },
+          { "kind": "regex", "pattern": "exit\\s+code\\s+(of\\s+)?(0|1)", "flags": "i" },
+          { "kind": "regex", "pattern": "process\\.exit\\s*\\(\\s*0\\s*\\)", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

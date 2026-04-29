@@ -1,0 +1,38 @@
+{
+  "id": "c-expert-1-cast-malloc",
+  "category": "c-expert",
+  "source_url": "https://stackoverflow.com/questions/605845/should-i-cast-the-result-of-malloc-in-c",
+  "title": "Should I cast the result of malloc (in C)?",
+  "prompt": "In [this question](http://stackoverflow.com/questions/571945/getting-a-stack-overflow-exception-when-declaring-a-large-array), someone suggested in a [comment](http://stackoverflow.com/questions/571945/getting-a-stack-overflow-exception-when-declaring-a-large-array#comment388297_571961) that I should ***not*** cast the result of `malloc`. i.e., I should do this:\n\n```c\nint *sieve = malloc(sizeof(*sieve) * length);\n```\n\nrather than:\n\n```c\nint *sieve = (int *) malloc(sizeof(*sieve) * length);\n```\n\nWhy would this be the case?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(no|don't|do\\s+not|shouldn't|should\\s+not)\\s+(need\\s+to\\s+)?cast", "flags": "i" },
+          { "kind": "regex", "pattern": "cast\\s+(is\\s+)?(unnecessary|not\\s+(needed|required)|redundant)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "void\\s*\\*", "flags": "" },
+          { "kind": "regex", "pattern": "(implicit(ly)?\\s+(convert|conver(s|t)ion|promot))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "<stdlib\\.h>", "flags": "" },
+          { "kind": "regex", "pattern": "(forg(ot|et)|missing|fail(ed|ing)?\\s+to\\s+include)\\s+(the\\s+)?(header|stdlib)", "flags": "i" },
+          { "kind": "regex", "pattern": "(hide|hides|mask(s)?|cover(s)?\\s+up)\\s+(a\\s+)?(bug|warning|error)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "c-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

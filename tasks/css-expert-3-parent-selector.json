@@ -1,0 +1,39 @@
+{
+  "id": "so-1014861-parent-selector",
+  "category": "case-study",
+  "metadata": {
+    "agent": "css-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/1014861/is-there-a-css-parent-selector",
+  "title": "Is there a CSS parent selector?",
+  "prompt": "How do I select the `<li>` element that is a direct parent of the anchor element?\n\nAs an example, my CSS would be something like this:\n\n```css\nli < a.active {\n    property: value;\n}\n```\n\nObviously there are ways of doing this with JavaScript, but I'm hoping that there is some sort of workaround that exists native to CSS Level 2.\n\nThe menu that I am trying to style is being spewed out by a CMS, so I can't move the active element to the `<li>` element... (unless I theme the menu creation module which I'd rather not do).",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": ":has\\(", "flags": "i" },
+          { "kind": "regex", "pattern": ":has\\b", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "li:has\\(\\s*>?\\s*a", "flags": "i" },
+          { "kind": "regex", "pattern": ":has\\([^)]*a\\.active", "flags": "i" },
+          { "kind": "regex", "pattern": ":has\\([^)]*\\.active", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(Selectors\\s+Level\\s+4|CSS\\s+Selectors\\s+4)", "flags": "i" },
+          { "kind": "regex", "pattern": "(parent\\s+selector|relational\\s+(pseudo|selector))", "flags": "i" },
+          { "kind": "regex", "pattern": "(browser\\s+support|caniuse|all\\s+major\\s+browsers)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

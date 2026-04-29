@@ -1,0 +1,22 @@
+{
+  "name": "agelin-case-study",
+  "version": "0.1.0",
+  "description": "Phase-2 case study: 20 wild Claude Code subagents × 5 domain-matched StackOverflow questions, before/after agelin's lint+fix.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench:before": "tsx scripts/bench.ts before",
+    "bench:after": "tsx scripts/bench.ts after",
+    "judge": "tsx scripts/judge.ts",
+    "normalize": "node scripts/normalize-tasks.mjs",
+    "sentinel:check": "node scripts/sentinel-check.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

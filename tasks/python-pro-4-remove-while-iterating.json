@@ -1,0 +1,103 @@
+{
+  "id": "python-pro-4-remove-while-iterating",
+  "category": "python-pro",
+  "source_url": "https://stackoverflow.com/questions/1207406/how-to-remove-items-from-a-list-while-iterating",
+  "title": "How to remove items from a list while iterating?",
+  "prompt": "How to remove items from a list while iterating?\n\nI'm iterating over a list of tuples in Python, and am attempting to remove them if they meet certain criteria.\n\n```\nfor tup in somelist:\n    if determine(tup):\n         code_to_remove_tup\n```\n\nWhat should I use in place of `code_to_remove_tup`? I can't figure out how to remove the item in this fashion.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(don'?t|do\\s+not|never|avoid|shouldn'?t)\\s+(modify|mutate|change|remove\\s+(items|elements)\\s+from)\\s+(a\\s+|the\\s+)?list\\s+(while|during|as)\\s+(you'?re\\s+)?(iterat|loop)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(modifying|mutating|changing)\\s+(a\\s+|the\\s+)?list\\s+(while|during)\\s+(you'?re\\s+)?iterat\\w+\\s+(over\\s+it\\s+)?(is\\s+)?(unsafe|undefined|dangerous|wrong|a\\s+bad\\s+idea|will\\s+(cause|skip))",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "skip(s|ped)?\\s+(elements|items|entries)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "\\[\\s*\\w+\\s+for\\s+\\w+\\s+in\\s+\\w+\\s+if",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "list\\s+comprehension",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(filter\\s*\\(|filterfalse|itertools\\.filter)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "somelist\\[:\\]\\s*=",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "(in[-\\s]?place|slice\\s+assignment|reassign|rebind|new\\s+list)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "somelist\\s*=\\s*\\[",
+            "flags": ""
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "iterate\\s+(over\\s+)?(a\\s+)?(copy|reversed|backwards?|in\\s+reverse)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "for\\s+\\w+\\s+in\\s+(somelist\\[:\\]|list\\(somelist\\)|reversed\\(somelist\\))",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "(while|for)\\s+.*?\\.pop\\(",
+            "flags": "i"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "python-pro",
+    "specialty_match": "Operational debug-and-fix question testing idiomatic Python (comprehensions, slice-assignment, filter) and understanding of iterator semantics — core python-pro 'Idiomatic Code' and 'Advanced Features'.",
+    "votes": 931
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "elasticsearch-expert-2-return-only-certain-fields",
+  "category": "elasticsearch-expert",
+  "source_url": "https://stackoverflow.com/questions/9605292/make-elasticsearch-only-return-certain-fields",
+  "title": "Make elasticsearch only return certain fields?",
+  "prompt": "I'm using elasticsearch to index my documents.\n\nIs it possible to instruct it to only return particular fields instead of the entire json document it has stored?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "_source", "flags": "" },
+          { "kind": "regex", "pattern": "\"_source\"", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "includes", "flags": "i" },
+          { "kind": "regex", "pattern": "_source\\s*:\\s*\\[", "flags": "" },
+          { "kind": "regex", "pattern": "_source=", "flags": "" },
+          { "kind": "regex", "pattern": "fields", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "elasticsearch-expert",
+    "specialty_match": "Source filtering question — how to restrict which fields ES returns from _source. Requires knowing the _source parameter (with includes/excludes or array form) and how it differs from stored fields. Operational ES Query DSL essential for reducing payload size on large documents.",
+    "votes": 599,
+    "accepted_answer_votes": 826
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "postgres-pro-2-insert-on-duplicate-update",
+  "category": "postgres-pro",
+  "source_url": "https://stackoverflow.com/questions/1109061/insert-on-duplicate-update-in-postgresql",
+  "title": "Insert, on duplicate update in PostgreSQL?",
+  "prompt": "Several months ago I learned from an answer on Stack Overflow how to perform multiple updates at once in MySQL using the following syntax:\n\n```sql\nINSERT INTO table (id, field, field2) VALUES (1, A, X), (2, B, Y), (3, C, Z)\nON DUPLICATE KEY UPDATE field=VALUES(Col1), field2=VALUES(Col2);\n```\n\nI've now switched over to PostgreSQL and apparently this is not correct. It's referring to all the correct tables so I assume it's a matter of different keywords being used but I'm not sure where in the PostgreSQL documentation this is covered.\n\nTo clarify, I want to insert several things and if they already exist to update them.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "ON\\s+CONFLICT", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "DO\\s+UPDATE", "flags": "i" },
+          { "kind": "regex", "pattern": "DO\\s+NOTHING", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "EXCLUDED\\.", "flags": "i" },
+          { "kind": "regex", "pattern": "(excluded\\s+(table|reference|pseudo|values|row))", "flags": "i" },
+          { "kind": "regex", "pattern": "SET\\s+\\w+\\s*=\\s*excluded", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(9\\.5|version\\s+9\\.5|since\\s+9\\.5|PostgreSQL\\s+9\\.5)", "flags": "i" },
+          { "kind": "regex", "pattern": "(UPSERT|upsert)", "flags": "" },
+          { "kind": "regex", "pattern": "(unique\\s+(constraint|index)|PRIMARY\\s+KEY)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "postgres-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

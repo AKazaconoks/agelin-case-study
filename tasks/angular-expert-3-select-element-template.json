@@ -1,0 +1,38 @@
+{
+  "id": "so-32693061-select-element-template",
+  "category": "case-study",
+  "metadata": {
+    "agent": "angular-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/32693061/how-can-i-select-an-element-in-a-component-template",
+  "title": "How can I select an element in a component template?",
+  "prompt": "Does anybody know how to get hold of an element defined in a component template? Polymer makes it really easy with the `$` and `$$`.\n\nI was just wondering how to go about it in Angular.\n\nTake the example from the tutorial:\n\n```\nimport {Component} from '@angular/core';\n\n@Component({\n    selector:'display',\n    template:`\n     <input #myname (input)=\"updateName(myname.value)\"/>\n     <p>My name : {{myName}}</p>\n     `   \n})\nexport class DisplayComponent {\n    myName: string = \"Aman\";\n    updateName(input: String) {\n        this.myName = input;\n    }\n}\n```\n\nHow do I catch hold or get a reference of the `p` or `input` element from within the class definition?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "@?ViewChild", "flags": "" },
+          { "kind": "regex", "pattern": "@?ViewChildren", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "ElementRef", "flags": "" },
+          { "kind": "regex", "pattern": "(template\\s+reference\\s+variable|#\\w+)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "ngAfterViewInit", "flags": "" },
+          { "kind": "regex", "pattern": "(after\\s+view\\s+(has\\s+been\\s+)?init|view\\s+is\\s+(ready|initialized))", "flags": "i" },
+          { "kind": "regex", "pattern": "(not\\s+available|undefined)\\s+in\\s+(ngOnInit|the\\s+constructor)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3000, "maxCostUsd": 0.03, "maxDurationSec": 45, "maxToolCalls": 2 }
+}

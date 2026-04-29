@@ -1,0 +1,41 @@
+{
+  "id": "elasticsearch-expert-3-bool-query-must-with-or",
+  "category": "elasticsearch-expert",
+  "source_url": "https://stackoverflow.com/questions/28538760/elasticsearch-bool-query-combine-must-with-or",
+  "title": "elasticsearch bool query combine must with OR",
+  "prompt": "I am currently trying to migrate a solr-based application to elasticsearch.\n\nI have this lucene query:\n\n```\n(( \n    name:(+foo +bar) \n    OR info:(+foo +bar) \n)) AND state:(1) AND (has_image:(0) OR has_image:(1)^100)\n```\n\nAs far as I understand this is a combination of `must` clauses combined with boolean `OR`:\n\n> Get all documents containing `(foo AND bar in name) OR (foo AND bar in info)`. After that filter results by condition `state=1` and boost documents that have an image.\n\nI have been trying to use a bool query with `must` but I am failing to get boolean `OR` into `must` clauses. Here is what I have:\n\n```json\nGET /test/object/_search\n{\n  \"from\": 0,\n  \"size\": 20,\n  \"sort\": {\n    \"_score\": \"desc\"\n  },\n  \"query\": {\n    \"bool\": {\n      \"must\": [\n        {\n          \"match\": {\n            \"name\": \"foo\"\n          }\n        },\n        {\n          \"match\": {\n            \"name\": \"bar\"\n          }\n        }\n      ],\n      \"must_not\": [],\n      \"should\": [\n        {\n          \"match\": {\n            \"has_image\": {\n              \"query\": 1,\n              \"boost\": 100\n            }\n          }\n        }\n      ]\n    }\n  }\n}\n```\n\nAs you can see, `must` conditions for `info` are missing.\n\n** UPDATE **\n\nI have updated my elasticsearch query and got rid of that function score. My base problem still exists.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "nested\\s+bool", "flags": "i" },
+          { "kind": "regex", "pattern": "bool[\"']?\\s*:\\s*\\{[^}]*should", "flags": "is" },
+          { "kind": "regex", "pattern": "bool.*should.*bool", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "minimum_should_match", "flags": "" },
+          { "kind": "regex", "pattern": "should", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "must", "flags": "" },
+          { "kind": "regex", "pattern": "filter", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "elasticsearch-expert",
+    "specialty_match": "Bool query DSL composition question — how to express `(A AND B in field1) OR (A AND B in field2)` in ES. Requires knowing that OR is expressed via `should` (with minimum_should_match), and that `must` clauses can be nested inside `should` via inner `bool` queries. Core Query DSL pattern for migrating Lucene/Solr queries to ES.",
+    "votes": 338,
+    "accepted_answer_votes": 107
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

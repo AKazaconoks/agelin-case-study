@@ -1,0 +1,39 @@
+{
+  "id": "so-79126-generic-enum-constraint",
+  "category": "csharp-expert",
+  "source_url": "https://stackoverflow.com/questions/79126/create-generic-method-constraining-t-to-an-enum",
+  "title": "Create Generic method constraining T to an Enum",
+  "prompt": "I'm building a function to extend the `Enum.Parse` concept that\n\n- Allows a default value to be parsed in case that an Enum value is not found\n- Is case insensitive\n\nSo I wrote the following:\n\n```csharp\npublic static T GetEnumFromString<T>(string value, T defaultValue) where T : Enum\n{\n    if (string.IsNullOrEmpty(value)) return defaultValue;\n    foreach (T item in Enum.GetValues(typeof(T)))\n    {\n        if (item.ToString().ToLower().Equals(value.Trim().ToLower())) return item;\n    }\n    return defaultValue;\n}\n```\n\nI am getting a Error Constraint cannot be special class `System.Enum`.\n\nFair enough, but is there a workaround to allow a Generic Enum, or am I going to have to mimic the `Parse` function and pass a type as an attribute, which forces the ugly boxing requirement to your code.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "C#\\s*7\\.3", "flags": "i" },
+          { "kind": "regex", "pattern": "where\\s+T\\s*:\\s*Enum", "flags": "" },
+          { "kind": "regex", "pattern": "(now|since|as\\s+of)[^\\.]{0,40}(C#\\s*7\\.3|7\\.3)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "where\\s+T\\s*:\\s*struct", "flags": "" },
+          { "kind": "regex", "pattern": "IConvertible", "flags": "" },
+          { "kind": "regex", "pattern": "typeof\\(\\s*T\\s*\\)\\.IsEnum", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "Enum\\.(Parse|TryParse|GetValues)", "flags": "" },
+          { "kind": "regex", "pattern": "(workaround|runtime\\s+check|throw\\s+(an?\\s+)?(ArgumentException|exception))", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "csharp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

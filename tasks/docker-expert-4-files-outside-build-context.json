@@ -1,0 +1,29 @@
+{
+  "id": "so-27068596-files-outside-build-context",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/27068596/how-to-include-files-outside-of-dockers-build-context",
+  "title": "How to include files outside of Docker's build context?",
+  "prompt": "How can I include files from outside of Docker's build context using the \"ADD\" command in the Docker file?\n\nFrom the Docker documentation:\n\n> The path must be inside the context of the build; you cannot ADD ../something/something, because the first step of a docker build is to send the context directory (and subdirectories) to the docker daemon.\n\nI do not want to restructure my whole project just to accommodate Docker in this matter. I want to keep all my Docker files in the same sub-directory.\n\nAlso, it appears Docker does not yet (and may not ever) support symlinks: [Dockerfile ADD command does not follow symlinks on host #1676.](https://github.com/docker/docker/issues/1676)\n\nThe only other thing I can think of is to include a pre-build step to copy the files into the Docker build context (and configure my version control to ignore those files). Is there a better workaround for than that?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "docker\\s+build\\s+(-f|--file)\\s+", "flags": "i" },
+          { "kind": "regex", "pattern": "(-f|--file)\\s+[^\\s]*Dockerfile", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(build\\s+context|context\\s+(directory|path|argument))", "flags": "i" },
+          { "kind": "regex", "pattern": "(parent|broader|higher)\\s+(directory|folder)", "flags": "i" },
+          { "kind": "regex", "pattern": "docker\\s+build\\s+[^\\n]*\\s+\\.\\.?(/|\\s|$)", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": { "agent": "docker-expert" },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "c-expert-5-malloc-vs-calloc",
+  "category": "c-expert",
+  "source_url": "https://stackoverflow.com/questions/1538420/difference-between-malloc-and-calloc",
+  "title": "Difference between malloc and calloc?",
+  "prompt": "What is the difference between doing:\n\n```c\nptr = malloc(MAXELEMS * sizeof(char *));\n```\n\nAnd:\n\n```c\nptr = calloc(MAXELEMS, sizeof(char*));\n```\n\nWhen is it a good idea to use `calloc` over `malloc` or vice versa?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(zero[- ]?(initializ|fill)|initialized?\\s+to\\s+zero(es)?|zeroe?d(\\s+out)?|set(s|ting)?\\s+(the\\s+)?(memory|bytes?)\\s+to\\s+(zero|0))", "flags": "i" },
+          { "kind": "regex", "pattern": "(all\\s+(bits|bytes)\\s+(to\\s+)?zero|cleared\\s+to\\s+zero)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(uninitialized|not\\s+initialized|leaves?\\s+(the\\s+)?(memory|contents?)\\s+uninitialized|garbage|indeterminate)", "flags": "i" },
+          { "kind": "regex", "pattern": "malloc\\s+(does\\s+not|doesn't|will\\s+not|won't)\\s+(initialize|zero|clear)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "calloc\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "(two|2)\\s+(arguments?|parameters?)", "flags": "i" },
+          { "kind": "regex", "pattern": "(num|nmemb|count|number)\\s+(and|,)\\s+(size)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "c-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

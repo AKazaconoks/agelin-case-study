@@ -1,0 +1,107 @@
+{
+  "id": "react-pro-4-update-context-from-child",
+  "category": "react-pro",
+  "source_url": "https://stackoverflow.com/questions/41030361/how-can-i-update-react-context-from-inside-a-child-component",
+  "prompt": "How can I update React Context from inside a child component?\n\nI have the language settings in the context as like below:\n\n```\nclass LanguageProvider extends Component {\n  static childContextTypes = {\n    langConfig: PropTypes.object,\n  };\n\n  getChildContext() {\n    return { langConfig: 'en' };\n  }\n\n  render() {\n    return this.props.children;\n  }\n}\n\nexport default LanguageProvider;\n```\n\nMy application code will be something like below:\n\n```\n<LanguageProvider>\n  <App>\n    <MyPage />\n  </App>\n</LanguageProvider>\n```\n\nMy Page is having a component to switch the language:\n\n```\n<MyPage>\n  <LanguageSwitcher/>\n</MyPage>\n```\n\n`LanguageSwitcher` in this `MyPage` needs to update the context to change the language into 'jp' as below:\n\n```\nclass LanguageSwitcher extends Component {\n  static contextTypes = {\n    langConfig: PropTypes.object,\n  };\n\n  updateLanguage() {\n    //Here I need to update the langConfig to 'jp'\n  }\n\n  render() {\n    return <button onClick={this.updateLanguage}>Change Language</button>;\n  }\n}\n\nexport default LanguageSwitcher;\n```\n\nHow can I update the context from inside the LanguageSwitcher component?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "createContext",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "Context\\.Provider",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "<\\w*Context\\.Provider",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(pass|put|include|add).{0,40}(setter|updater|setState|update\\w*|function|callback).{0,60}(value|context|provider)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "value\\s*=\\s*\\{\\s*\\{[^}]*(set|update|toggle|change)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "value\\s*=\\s*\\{[^}]*,\\s*set",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "useContext",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "Context\\.Consumer",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "<\\w*Context\\.Consumer",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "static\\s+contextType",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "useState",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "this\\.setState",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "state\\s*=\\s*\\{",
+            "flags": "i"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "react-pro",
+    "specialty_match": "Pure React Context API question — lifting state to provider, exposing setter through context value, consuming and invoking from child. Tests Context API mastery and state management patterns.",
+    "votes": 338
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

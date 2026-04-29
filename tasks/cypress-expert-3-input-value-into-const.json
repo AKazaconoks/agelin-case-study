@@ -1,0 +1,41 @@
+{
+  "id": "cypress-expert-3-input-value-into-const",
+  "category": "cypress-expert",
+  "source_url": "https://stackoverflow.com/questions/51793521/how-to-get-the-value-from-an-input-field-into-a-const-and-log-it",
+  "title": "How to get the value from an input field into a const and log it",
+  "prompt": "How to get the text input field value to a 'const' variable in Cypress, so that I can log that variable using cy.log(). The below code doesn't log anything, can someone familiar with Cypress.io please advise\n\n```\ncy.get('input[name=\"email\"]').then(($text)=>{\n        const txt = $text.text()\n        cy.log(txt)\n\n    })\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\.invoke\\(\\s*['\"]val['\"]\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "invoke\\(['\"]val['\"]", "flags": "" },
+          { "kind": "regex", "pattern": "\\$\\w+\\.val\\(\\)", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "cy\\.get\\(", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(\\.text\\(\\).*input|input.*\\.text\\(\\))", "flags": "i" },
+          { "kind": "regex", "pattern": "(use\\s+`?val|val.*instead\\s+of.*text|\\.val\\(\\)\\s+(instead|rather))", "flags": "i" },
+          { "kind": "regex", "pattern": "(input\\s+(elements?|fields?)\\s+(don'?t|do\\s+not)\\s+have\\s+text|input.*value.*\\.val)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cypress-expert",
+    "specialty_match": "Cypress async chain + jQuery API confusion — user calls .text() on an <input>, which is empty (inputs use .val()). Requires fixing the jQuery method and showing the idiomatic .invoke('val').then(...) chain so the value flows through Cypress's command queue rather than being read synchronously.",
+    "votes": 86,
+    "accepted_answer_votes": 125
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

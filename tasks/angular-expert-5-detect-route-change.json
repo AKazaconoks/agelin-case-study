@@ -1,0 +1,45 @@
+{
+  "id": "so-33520043-detect-route-change",
+  "category": "case-study",
+  "metadata": {
+    "agent": "angular-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/33520043/how-to-detect-a-route-change-in-angular",
+  "title": "How to detect a route change in Angular?",
+  "prompt": "I am looking to detect a route change in my `AppComponent`.\n\nThereafter I will check the global user token to see if the user is logged in so that I can redirect the user if the user is not logged in.\n\nWhat is the idiomatic Angular Router API for subscribing to navigation events from a component, how do I filter for the event I actually care about (e.g. navigation completing), and how do I make sure I don't leak the subscription?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "router\\.events", "flags": "i" },
+          { "kind": "regex", "pattern": "Router\\s+events", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "NavigationEnd", "flags": "" },
+          { "kind": "regex", "pattern": "NavigationStart", "flags": "" },
+          { "kind": "regex", "pattern": "instanceof\\s+Navigation", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\.subscribe\\(", "flags": "" },
+          { "kind": "regex", "pattern": "subscribe\\s+to", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(filter|pipe)\\s*\\(", "flags": "i" },
+          { "kind": "regex", "pattern": "ngOnDestroy|takeUntil(Destroyed)?|unsubscribe|async\\s+pipe", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3000, "maxCostUsd": 0.03, "maxDurationSec": 45, "maxToolCalls": 2 }
+}

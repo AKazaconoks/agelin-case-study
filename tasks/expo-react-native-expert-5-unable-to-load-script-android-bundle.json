@@ -1,0 +1,47 @@
+{
+  "id": "expo-react-native-expert-5-unable-to-load-script-android-bundle",
+  "category": "expo-react-native-expert",
+  "source_url": "https://stackoverflow.com/questions/44446523/unable-to-load-script-from-assets-index-android-bundle-on-windows",
+  "title": "Unable to load script from assets index.android.bundle on windows",
+  "prompt": "Unable to load script from assets index.android.bundle on windows\n\nI'm trying to run my first React Native project for first time on my device (Android 4.2.2).\n\nAnd I get:\n\n> unable to load script from assets index.android.bundle\n\nCommands that I used:\n\n1. `cd (project directory)`\n2. `react-native start`\n3. `react-native run-android`\n\nHow do I fix this so my app loads on the device?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "android/app/src/main/assets", "flags": "" },
+          { "kind": "regex", "pattern": "mkdir\\s+(.*\\s+)?android[\\\\/]app[\\\\/]src[\\\\/]main[\\\\/]assets", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "react-native\\s+bundle", "flags": "" },
+          { "kind": "regex", "pattern": "npx\\s+react-native\\s+bundle", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "--platform\\s+android", "flags": "" },
+          { "kind": "regex", "pattern": "--bundle-output\\s+\\S*android[\\\\/]app[\\\\/]src[\\\\/]main[\\\\/]assets[\\\\/]index\\.android\\.bundle", "flags": "" },
+          { "kind": "regex", "pattern": "--entry-file\\s+index\\.(js|android\\.js)", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "--assets-dest\\s+\\S*android[\\\\/]app[\\\\/]src[\\\\/]main[\\\\/]res", "flags": "" },
+          { "kind": "regex", "pattern": "--dev\\s+false", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "expo-react-native-expert",
+    "specialty_match": "React Native Android build / bundling issue — operational fix requiring knowledge of the Metro bundle CLI, assets directory layout, and the pre-bundle step needed when the dev server isn't reachable. Squarely within the agent's RN build & deployment scope.",
+    "votes": 432
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

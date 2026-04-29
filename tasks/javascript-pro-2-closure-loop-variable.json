@@ -1,0 +1,39 @@
+{
+  "id": "javascript-pro-2-closure-loop-variable",
+  "category": "javascript-pro",
+  "source_url": "https://stackoverflow.com/questions/750486/how-to-ensure-closures-created-in-a-loop-capture-the-value-of-the-loop-variable",
+  "title": "How to ensure closures created in a loop capture the value of the loop variable from their particular iteration?",
+  "prompt": "```javascript\nvar funcs = [];\n// let's create 3 functions\nfor (var i = 0; i < 3; i++) {\n  // and store them in funcs\n  funcs[i] = function() {\n    // each should log its value.\n    console.log(\"My value:\", i);\n  };\n}\nfor (var j = 0; j < 3; j++) {\n  // and now let's run each one to see\n  funcs[j]();\n}\n```\n\nIt outputs this:\n\n> My value: 3\n> My value: 3\n> My value: 3\n\nWhereas I'd like it to output:\n\n> My value: 0\n> My value: 1\n> My value: 2\n\n---\n\nThe same problem occurs when the delay in running the function is caused by using event listeners:\n\n```javascript\nvar buttons = document.getElementsByTagName(\"button\");\n// let's create 3 functions\nfor (var i = 0; i < buttons.length; i++) {\n  // as event listeners\n  buttons[i].addEventListener(\"click\", function() {\n    // each should log its value.\n    console.log(\"My value:\", i);\n  });\n}\n```\n\n```html\n<button>0</button>\n<br />\n<button>1</button>\n<br />\n<button>2</button>\n```\n\n… or asynchronous code, e.g. using Promises:\n\n```javascript\n// Some async wait function\nconst wait = (ms) => new Promise((resolve, reject) => setTimeout(resolve, ms));\n\nfor (var i = 0; i < 3; i++) {\n  // Log `i` as soon as each promise resolves.\n  wait(i * 100).then(() => console.log(i));\n}\n```\n\nIt is also apparent in `for in` and `for of` loops:\n\n```javascript\nconst arr = [1,2,3];\nconst fns = [];\n\nfor (var i in arr){\n  fns.push(() => console.log(\"index:\", i));\n}\n\nfor (var v of arr){\n  fns.push(() => console.log(\"value:\", v));\n}\n\nfor (const n of arr) {\n  var obj = { number: n }; // or new MyLibObject({ ... })\n  fns.push(() => console.log(\"n:\", n, \"|\", \"obj:\", JSON.stringify(obj)));\n}\n\nfor(var f of fns){\n  f();\n}\n```\n\nWhat's the solution to this basic problem?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bvar\\b\\s+(is\\s+)?(function[- ]?scoped|hoisted)", "flags": "i" },
+          { "kind": "regex", "pattern": "(single|same|one)\\s+(binding|variable|reference)\\s+(for|across|shared)", "flags": "i" },
+          { "kind": "regex", "pattern": "(closure(s)?\\s+(capture|reference|share))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\blet\\b", "flags": "" },
+          { "kind": "regex", "pattern": "(use|using|switch\\s+to)\\s+`?let`?", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bIIFE\\b", "flags": "" },
+          { "kind": "regex", "pattern": "(immediately[- ]invoked|new\\s+(function\\s+)?scope|block[- ]scop(e|ed))", "flags": "i" },
+          { "kind": "regex", "pattern": "\\.forEach\\b|\\.map\\b|\\.bind\\b", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "javascript-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

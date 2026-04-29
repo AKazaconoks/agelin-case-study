@@ -1,0 +1,41 @@
+{
+  "id": "cypress-expert-5-wait-for-page-load",
+  "category": "cypress-expert",
+  "source_url": "https://stackoverflow.com/questions/49553489/in-cypress-how-do-i-wait-for-a-page-to-load",
+  "title": "In cypress, how do I wait for a page to load?",
+  "prompt": "Don't tell anyone, but our app is not yet single-page. I can wait on a given XHR request by giving the route an alias, but **how do I wait until some navigation completes and the browser is safely on a new page?**",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "cy\\.location\\(", "flags": "" },
+          { "kind": "regex", "pattern": "cy\\.url\\(", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\.should\\(", "flags": "" },
+          { "kind": "regex", "pattern": "should\\(\\s*['\"](include|eq|equal|contain|match)['\"]", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "timeout\\s*:", "flags": "i" },
+          { "kind": "regex", "pattern": "(retry|retries|retri(es|able))", "flags": "i" },
+          { "kind": "regex", "pattern": "(pathname|hash|href|search)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cypress-expert",
+    "specialty_match": "Cypress navigation/wait pattern — operational question on how to wait for a non-SPA page transition. Requires the cy.location('pathname').should('include', ...) idiom (using built-in retry-ability instead of cy.wait with hardcoded delays) and tuning the assertion timeout for slow loads.",
+    "votes": 40,
+    "accepted_answer_votes": 52
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

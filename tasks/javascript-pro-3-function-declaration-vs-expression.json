@@ -1,0 +1,39 @@
+{
+  "id": "javascript-pro-3-function-declaration-vs-expression",
+  "category": "javascript-pro",
+  "source_url": "https://stackoverflow.com/questions/336859/var-functionname-function-vs-function-functionname",
+  "title": "var functionName = function() {} vs function functionName() {}",
+  "prompt": "I've recently started maintaining someone else's JavaScript code. I'm fixing bugs, adding features and also trying to tidy up the code and make it more consistent.\n\nThe previous developer used two ways of declaring functions and I can't work out if there is a reason behind it or not.\n\nThe two ways are:\n\n```javascript\nvar functionOne = function() {\n    // Some code\n};\n```\n\nAnd,\n\n```javascript\nfunction functionTwo() {\n    // Some code\n}\n```\n\nWhat are the reasons for using these two different methods and what are the pros and cons of each? Is there anything that can be done with one method that can't be done with the other?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "function\\s+(declaration|statement)", "flags": "i" },
+          { "kind": "regex", "pattern": "function\\s+expression", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bhoist(ed|ing)?\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "(available|defined|accessible)\\s+(before|prior\\s+to)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(only\\s+)?(declaration|name)\\s+is\\s+hoisted", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bundefined\\b", "flags": "" },
+          { "kind": "regex", "pattern": "(call|invoke|use)\\s+(it|the\\s+function)\\s+(before|prior)", "flags": "i" },
+          { "kind": "regex", "pattern": "(entire|whole)\\s+function\\s+(body\\s+)?is\\s+hoisted", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "javascript-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

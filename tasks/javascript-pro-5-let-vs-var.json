@@ -1,0 +1,39 @@
+{
+  "id": "javascript-pro-5-let-vs-var",
+  "category": "javascript-pro",
+  "source_url": "https://stackoverflow.com/questions/762011/what-is-the-difference-between-let-and-var",
+  "title": "What is the difference between \"let\" and \"var\"?",
+  "prompt": "ECMAScript 6 introduced [the `let` declaration keyword](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).\n\nI've heard that it's described as a local variable, but I'm still not quite sure how it behaves differently than the `var` keyword.\n\nWhat are the differences? When should `let` be used instead of `var`?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "block[- ]?scop(e|ed|ing)", "flags": "i" },
+          { "kind": "regex", "pattern": "function[- ]?scop(e|ed|ing)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bhoist(ed|ing)?\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "temporal\\s+dead\\s+zone|TDZ", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bredeclar(e|ation|ed)\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "(global|window)\\s+(object|property)", "flags": "i" },
+          { "kind": "regex", "pattern": "fresh\\s+binding|new\\s+binding\\s+(per|each)", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bfor\\s*\\(\\s*let\\b", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "javascript-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

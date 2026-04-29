@@ -1,0 +1,44 @@
+{
+  "id": "laravel-specialist-3-foreign-key-constraint",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/22615926/migration-cannot-add-foreign-key-constraint",
+  "title": "Migration: Cannot add foreign key constraint",
+  "prompt": "I'm trying to create foreign keys in Laravel however when I migrate my table using `artisan` i am thrown the following error:\n\n```\n[Illuminate\\Database\\QueryException]\nSQLSTATE[HY000]: General error: 1215 Cannot add foreign key constraint (SQL\n: alter table `priorities` add constraint priorities_user_id_foreign foreign \nkey (`user_id`) references `users` (`id`))\n```\n\nMy migration code is as so:\n\npriorities migration file\n\n```php\npublic function up()\n{\n    //\n    Schema::create('priorities', function($table) {\n        $table->increments('id', true);\n        $table->integer('user_id');\n        $table->foreign('user_id')->references('id')->on('users');\n        $table->string('priority_name');\n        $table->smallInteger('rank');\n        $table->text('class');\n        $table->timestamps('timecreated');\n    });\n}\n\n/**\n * Reverse the migrations.\n *\n * @return void\n */\npublic function down()\n{\n    //\n    Schema::drop('priorities');\n}\n```\n\nusers migration file\n\n```php\npublic function up()\n{\n    //\n    Schema::table('users', function($table)\n    {\n    $table->create();\n    $table->increments('id');\n    $table->string('email');\n    $table->string('first_name');\n    $table->string('password');\n    $table->string('email_code');\n    $table->string('time_created');\n    $table->string('ip');\n    $table->string('confirmed');\n    $table->string('user_role');\n    $table->string('salt');\n    $table->string('last_login');\n\n    $table->timestamps();\n    });\n}\n\n/**\n * Reverse the migrations.\n *\n * @return void\n */\npublic function down()\n{\n    //\n        Schemea::drop('users');\n}\n```\n\nAny ideas as to what I've done wrong, I want to get this right now, as I've got a lot of tables I need to create e.g. Users, Clients, Projects, Tasks, Statuses, Priorities, Types, Teams. Ideally I want to create tables which hold this data with the foreign keys, i..e `clients_project` and `project_tasks` etc.\n\nHope someone can help me to get started.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "->\\s*unsigned\\s*\\(\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "unsignedInteger\\s*\\(", "flags": "" },
+          { "kind": "regex", "pattern": "unsignedBigInteger\\s*\\(", "flags": "" },
+          { "kind": "regex", "pattern": "(must\\s+be\\s+)?unsigned", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(column\\s+type|data\\s+type|same\\s+type|type\\s+match)", "flags": "i" },
+          { "kind": "regex", "pattern": "increments\\s*\\(.*unsigned", "flags": "is" },
+          { "kind": "regex", "pattern": "(both|matching|same)\\s+(columns?|sides?).*\\b(type|unsigned)", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "Schema::table\\s*\\(\\s*['\"]priorities['\"]", "flags": "" },
+          { "kind": "regex", "pattern": "(two\\s+steps|separate(ly)?|after\\s+(creating|the\\s+create))", "flags": "i" },
+          { "kind": "regex", "pattern": "(parent|users)\\s+(table|migration)\\s+(must|should|needs?\\s+to)\\s+(exist|be\\s+(created|migrated))\\s+(first|before)", "flags": "i" },
+          { "kind": "regex", "pattern": "(migration\\s+order|order\\s+of\\s+migrations?|runs?\\s+(in\\s+)?(alphabetical|filename|timestamp)\\s+order)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "laravel-specialist",
+    "specialty_match": "Laravel migrations — classic foreign-key constraint failure due to mismatched column types (increments creates unsigned int, plain integer is signed). Accepted answer also recommends adding the FK in a second Schema::table step. Operational, Laravel-specific (Schema builder, increments/unsigned).",
+    "votes": 257
+  }
+}

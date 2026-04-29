@@ -1,0 +1,43 @@
+{
+  "id": "django-expert-4-related-name",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/2642613/what-is-related-name-used-for",
+  "title": "What is related_name used for?",
+  "prompt": "What is the `related_name` argument useful for on `ManyToManyField` and `ForeignKey` fields? For example, given the following code, what is the effect of `related_name='maps'`?\n\n```python\nclass Map(db.Model):\n    members = models.ManyToManyField(User, related_name='maps',\n                                     verbose_name=_('members'))\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(reverse|backward)\\s+(relation|relationship|accessor|lookup|side)", "flags": "i" },
+          { "kind": "regex", "pattern": "from\\s+(the\\s+)?(related|other|target)\\s+(model|side)\\s+back", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "user\\.maps", "flags": "i" },
+          { "kind": "regex", "pattern": "\\.maps\\.all\\s*\\(\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "(instead\\s+of|rather\\s+than|replaces?)\\s+(the\\s+default\\s+)?[a-zA-Z_]+_set", "flags": "i" },
+          { "kind": "regex", "pattern": "\\b[a-zA-Z_]+_set\\b", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(clash|conflict|collision)", "flags": "i" },
+          { "kind": "regex", "pattern": "(multiple|two|more\\s+than\\s+one)\\s+(ForeignKey|relation|relationship|field)s?\\s+(to|pointing\\s+to|referencing)\\s+(the\\s+)?same", "flags": "i" },
+          { "kind": "regex", "pattern": "related_name\\s*=\\s*['\"]\\+['\"]", "flags": "" },
+          { "kind": "regex", "pattern": "(disable|no)\\s+(reverse|backward)\\s+(relation|accessor)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3000, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "django-expert",
+    "specialty_match": "Django model relationships — related_name renames the reverse accessor on ForeignKey/M2M fields, replacing the default <model>_set. Required when two FKs target the same model to avoid clashes. Pure Django ORM knowledge.",
+    "votes": 698
+  }
+}

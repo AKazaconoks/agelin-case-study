@@ -1,0 +1,39 @@
+{
+  "id": "golang-pro-1-unbuffered-channel-deadlock",
+  "category": "golang-pro",
+  "source_url": "https://stackoverflow.com/questions/18660533/why-does-the-use-of-an-unbuffered-channel-in-the-same-goroutine-result-in-a-dead",
+  "title": "Why does the use of an unbuffered channel in the same goroutine result in a deadlock?",
+  "prompt": "I'm sure that there is a simple explanation to this trivial situation, but I'm new to the `go` concurrency model.\n\nwhen I run this example\n\n```go\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n    c := make(chan int)    \n    c <- 1   \n    fmt.Println(<-c)\n}\n```\n\nI get this error :\n\n```\nfatal error: all goroutines are asleep - deadlock!\n\ngoroutine 1 [chan send]:\nmain.main()\n    /home/tarrsalah/src/go/src/github.com/tarrsalah/tour.golang.org/65.go:8 +0x52\nexit status 2\n```\n\nWhy ?\n\n---\n\nWrapping `c <-` in a `goroutine` makes the example run as we expected\n\n```go\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n    c := make(chan int)        \n    go func(){\n       c <- 1\n    }()\n    fmt.Println(<-c)\n}\n```\n\nAgain, why ?\n\nPlease, I need deep explanation , not just how to eliminate the deadlock and fix the code.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(unbuffered\\s+channel(s)?\\s+(block|are\\s+synchronous|require))", "flags": "i" },
+          { "kind": "regex", "pattern": "(send(er|ing)?\\s+blocks\\s+until\\s+(the\\s+)?receiv(er|e))", "flags": "i" },
+          { "kind": "regex", "pattern": "(synchronous|rendezvous|hand[- ]?off)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(no\\s+other\\s+goroutine|same\\s+goroutine|single\\s+goroutine|main\\s+goroutine)", "flags": "i" },
+          { "kind": "regex", "pattern": "(nothing\\s+(is\\s+)?(receiving|to\\s+receive)|no\\s+receiver)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "make\\(chan\\s+int\\s*,\\s*1\\)", "flags": "" },
+          { "kind": "regex", "pattern": "(buffered\\s+channel|add(ing)?\\s+(a\\s+)?buffer|capacity\\s+of\\s+(at\\s+least\\s+)?1)", "flags": "i" },
+          { "kind": "regex", "pattern": "go\\s+func", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "golang-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

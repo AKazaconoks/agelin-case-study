@@ -1,0 +1,41 @@
+{
+  "id": "so-489258-linq-distinct-by-property",
+  "category": "csharp-expert",
+  "source_url": "https://stackoverflow.com/questions/489258/linqs-distinct-on-a-particular-property",
+  "title": "LINQ's Distinct() on a particular property",
+  "prompt": "I am playing with LINQ to learn about it, but I can't figure out how to use [`Distinct`](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.distinct) when I do not have a simple list (a simple list of integers is pretty easy to do, this is not the question). What I if want to use `Distinct` on a `List<TElement>` on *one* or *more* properties of the `TElement`?\n\nExample: If an object is `Person`, with property `Id`. How can I get all `Person` and use `Distinct` on them with the property `Id` of the object?\n\n```\nPerson1: Id=1, Name=\"Test1\"\nPerson2: Id=1, Name=\"Test1\"\nPerson3: Id=2, Name=\"Test2\"\n```\n\nHow can I get just `Person1` and `Person3`? Is that possible?\n\nIf it's not possible with LINQ, what would be the best way to have a list of `Person` depending on some of its properties?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "DistinctBy", "flags": "" },
+          { "kind": "regex", "pattern": "GroupBy\\s*\\(", "flags": "" },
+          { "kind": "regex", "pattern": "IEqualityComparer", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\.GroupBy\\([^)]*\\)[^\\.]{0,40}\\.(Select|First|FirstOrDefault)", "flags": "" },
+          { "kind": "regex", "pattern": "GroupBy\\([^)]*=>[^)]*\\.Id", "flags": "" },
+          { "kind": "regex", "pattern": "\\.DistinctBy\\(", "flags": "" },
+          { "kind": "regex", "pattern": "new\\s+\\w*EqualityComparer", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(\\.NET\\s*6|net6|MoreLINQ)", "flags": "i" },
+          { "kind": "regex", "pattern": "(lambda|=>)", "flags": "" },
+          { "kind": "regex", "pattern": "(p|x|person)\\s*=>\\s*(p|x|person)\\.Id", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "csharp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

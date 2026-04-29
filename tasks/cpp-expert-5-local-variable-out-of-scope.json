@@ -1,0 +1,39 @@
+{
+  "id": "so-6441218-local-variable-out-of-scope",
+  "category": "cpp-expert",
+  "source_url": "https://stackoverflow.com/questions/6441218/can-a-local-variables-memory-be-accessed-outside-its-scope",
+  "title": "Can a local variable's memory be accessed outside its scope?",
+  "prompt": "I have the following code.\n\n```cpp\n#include <iostream>\n\nint * foo()\n{\n    int a = 5;\n    return &a;\n}\n\nint main()\n{\n    int* p = foo();\n    std::cout << *p;\n    *p = 8;\n    std::cout << *p;\n}\n```\n\nAnd the code is just running with no runtime exceptions!\n\nThe output was `58`\n\nHow can it be? Isn't the memory of a local variable inaccessible outside its function?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "undefined\\s+behavi(o|ou)r", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bUB\\b", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(dangling\\s+(pointer|reference))", "flags": "i" },
+          { "kind": "regex", "pattern": "(stack\\s+(memory|frame|space)|stack-?allocated)", "flags": "i" },
+          { "kind": "regex", "pattern": "(life(\\s|-)?time\\s+(of\\s+)?(the\\s+)?(local|object|variable)\\s+(end(s|ed)?|expire(s|d)?|over))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(not\\s+(necessarily\\s+)?(overwrit|cleared|erased|zeroed))", "flags": "i" },
+          { "kind": "regex", "pattern": "(memory\\s+(is\\s+)?(still\\s+)?(there|valid|present|accessible))", "flags": "i" },
+          { "kind": "regex", "pattern": "(may(\\s+still)?\\s+(work|appear|seem)|happens?\\s+to\\s+work|works?\\s+by\\s+(accident|chance|luck))", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cpp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

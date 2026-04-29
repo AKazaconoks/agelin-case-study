@@ -1,0 +1,42 @@
+{
+  "id": "so-2610497-placeholder-color",
+  "category": "case-study",
+  "metadata": {
+    "agent": "css-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/2610497/change-an-html-inputs-placeholder-color-with-css",
+  "title": "Change an HTML input's placeholder color with CSS",
+  "prompt": "Chrome v4 supports the `placeholder` attribute on `input[type=text]` elements (others probably do too).\n\nHowever, the following CSS doesn't do anything to the placeholder's value:\n\n```css\ninput[placeholder], [placeholder], *[placeholder] {\n    color: red !important;\n}\n```\n\n```html\n<input type=\"text\" placeholder=\"Value\">\n```\n\n`Value` will still remain `grey` instead of `red`.\n\n**Is there a way to change the color of the placeholder text?**",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "::\\s*placeholder", "flags": "i" },
+          { "kind": "regex", "pattern": "::-webkit-input-placeholder", "flags": "i" },
+          { "kind": "regex", "pattern": "::?-moz-placeholder", "flags": "i" },
+          { "kind": "regex", "pattern": ":-ms-input-placeholder", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "pseudo-?element", "flags": "i" },
+          { "kind": "regex", "pattern": "pseudo-?class", "flags": "i" },
+          { "kind": "regex", "pattern": "(vendor|browser)\\s+(prefix|specific)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(separate|individual|each)\\s+(rule|selector|declaration)", "flags": "i" },
+          { "kind": "regex", "pattern": "(invalid|unknown)\\s+selector", "flags": "i" },
+          { "kind": "regex", "pattern": "(group|combine|comma).*(ignored|invalid|whole|fail)", "flags": "i" },
+          { "kind": "regex", "pattern": "(can(not|'t)|do\\s+not|don'?t)\\s+(combine|group)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

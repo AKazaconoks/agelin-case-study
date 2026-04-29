@@ -1,0 +1,44 @@
+{
+  "id": "postgres-pro-5-jsonb-update-operations",
+  "category": "postgres-pro",
+  "source_url": "https://stackoverflow.com/questions/26703476/how-to-perform-update-operations-on-columns-of-type-jsonb",
+  "title": "How to perform update operations on columns of type JSONB",
+  "prompt": "Looking through the documentation for the Postgres 9.4 datatype JSONB, it is not immediately obvious to me how to do updates on JSONB columns.\n\nDocumentation for JSONB types and functions:\n\n[http://www.postgresql.org/docs/9.4/static/functions-json.html](http://www.postgresql.org/docs/9.4/static/functions-json.html)\n[http://www.postgresql.org/docs/9.4/static/datatype-json.html](http://www.postgresql.org/docs/9.4/static/datatype-json.html)\n\nAs an examples, I have this basic table structure:\n\n```sql\nCREATE TABLE test(id serial, data jsonb);\n```\n\nInserting is easy, as in:\n\n```sql\nINSERT INTO test(data) values ('{\"name\": \"my-name\", \"tags\": [\"tag1\", \"tag2\"]}');\n```\n\nNow, how would I update the 'data' column? This is invalid syntax:\n\n```sql\nUPDATE test SET data->'name' = 'my-other-name' WHERE id = 1;\n```\n\nIs this documented somewhere obvious that I missed?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "jsonb_set", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "jsonb_set\\s*\\(\\s*data", "flags": "i" },
+          { "kind": "regex", "pattern": "UPDATE\\s+\\w+\\s+SET\\s+data\\s*=\\s*jsonb_set", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "'\\{\\s*name\\s*\\}'", "flags": "i" },
+          { "kind": "regex", "pattern": "'\\{name\\}'", "flags": "" },
+          { "kind": "regex", "pattern": "(path|text\\s*\\[\\s*\\]|array\\s+of\\s+(text|keys))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(9\\.5|version\\s+9\\.5|PostgreSQL\\s+9\\.5)", "flags": "i" },
+          { "kind": "regex", "pattern": "(replace|reassign|new\\s+value|whole\\s+(column|jsonb|document)|entire\\s+(value|jsonb|object))", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "postgres-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

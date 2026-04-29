@@ -1,0 +1,42 @@
+{
+  "id": "postgres-pro-3-select-random-rows",
+  "category": "postgres-pro",
+  "source_url": "https://stackoverflow.com/questions/8674718/best-way-to-select-random-rows-postgresql",
+  "title": "Best way to select random rows PostgreSQL",
+  "prompt": "I want a random selection of rows in PostgreSQL, I tried this:\n\n```sql\nselect * from table where random() < 0.01;\n```\n\nBut some other recommend this:\n\n```sql\nselect * from table order by random() limit 1000;\n```\n\nI have a very large table with 500 Million rows, I want it to be fast.\n\nWhich approach is better?  What are the differences?  What is the best way to select random rows?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "ORDER\\s+BY\\s+random\\s*\\(\\s*\\)", "flags": "i" },
+          { "kind": "regex", "pattern": "(sequential\\s+scan|full\\s+(table\\s+)?scan|seqscan|whole\\s+table)", "flags": "i" },
+          { "kind": "regex", "pattern": "(slow|expensive|sort(s|ing)?\\s+(the\\s+)?(entire|whole))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "TABLESAMPLE", "flags": "i" },
+          { "kind": "regex", "pattern": "BERNOULLI|SYSTEM", "flags": "" },
+          { "kind": "regex", "pattern": "(random\\s*\\(\\s*\\)\\s*\\*|trunc\\s*\\(\\s*random|generate_series.*random)", "flags": "i" },
+          { "kind": "regex", "pattern": "(index\\s+scan|primary\\s+key|by\\s+(id|primary))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(estimate|reltuples|pg_class)", "flags": "i" },
+          { "kind": "regex", "pattern": "(gap|gaps|hole|holes|missing\\s+(id|row))", "flags": "i" },
+          { "kind": "regex", "pattern": "(distribution|uniform|biased|skew)", "flags": "i" },
+          { "kind": "regex", "pattern": "(JOIN.*USING|JOIN\\s+\\w+\\s+ON)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "postgres-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

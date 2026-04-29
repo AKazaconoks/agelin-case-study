@@ -1,0 +1,34 @@
+{
+  "id": "so-3133243-current-script-path",
+  "category": "node-specialist",
+  "source_url": "https://stackoverflow.com/questions/3133243/how-do-i-get-the-path-to-the-current-script-with-node-js",
+  "title": "How do I get the path to the current script with Node.js?",
+  "prompt": "How would I get the path to the script in Node.js?\n\nI know there's `process.cwd`, but that only refers to the directory where the script was called, not of the script itself. For instance, say I'm in `/home/kyle/` and I run the following command:\n\n```\nnode /home/kyle/some/dir/file.js\n```\n\nIf I call `process.cwd()`, I get `/home/kyle/`, not `/home/kyle/some/dir/`. Is there a way to get that directory?",
+  "metadata": {
+    "agent": "node-specialist",
+    "score": 1369,
+    "accepted_answer_id": 3133313
+  },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "__dirname", "flags": "" },
+          { "kind": "regex", "pattern": "__filename", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "import\\.meta\\.(dirname|filename|url)", "flags": "" },
+          { "kind": "regex", "pattern": "fileURLToPath", "flags": "" },
+          { "kind": "regex", "pattern": "(directory|absolute\\s+path|resolved\\s+path)\\s+(name\\s+)?of\\s+(the\\s+)?(current\\s+)?(module|script|file)", "flags": "i" },
+          { "kind": "regex", "pattern": "(ES\\s*modules?|ESM|\"type\"\\s*:\\s*\"module\")", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

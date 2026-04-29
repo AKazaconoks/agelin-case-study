@@ -1,0 +1,39 @@
+{
+  "id": "so-22146094-pointer-vs-object",
+  "category": "cpp-expert",
+  "source_url": "https://stackoverflow.com/questions/22146094/why-should-i-use-a-pointer-rather-than-the-object-itself",
+  "title": "Why should I use a pointer rather than the object itself?",
+  "prompt": "I'm coming from a Java background and have started working with objects in C++. But one thing that occurred to me is that people often use pointers to objects rather than the objects themselves, for example this declaration:\n\n```cpp\nObject *myObject = new Object;\n```\n\nrather than:\n\n```cpp\nObject myObject;\n```\n\nOr instead of using a function, let's say `testFunc()`, like this:\n\n```cpp\nmyObject.testFunc();\n```\n\nwe have to write:\n\n```cpp\nmyObject->testFunc();\n```\n\nBut I can't figure out why should we do it this way. I would assume it has to do with efficiency and speed since we get direct access to the memory address. Am I right?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(don'?t|do\\s+not|shouldn'?t|should\\s+not|avoid|prefer\\s+not)\\s+(.*\\s+)?(use\\s+)?new", "flags": "i" },
+          { "kind": "regex", "pattern": "(prefer|use)\\s+(stack|automatic\\s+storage|value\\s+semantics|the\\s+object\\s+itself)", "flags": "i" },
+          { "kind": "regex", "pattern": "RAII", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(unique_ptr|shared_ptr|smart\\s+pointer)", "flags": "i" },
+          { "kind": "regex", "pattern": "std::(unique_ptr|shared_ptr|make_unique|make_shared)", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(polymorph|virtual|dynamic\\s+(dispatch|binding))", "flags": "i" },
+          { "kind": "regex", "pattern": "(lifetime|outliv(e|es|ing)|outside\\s+(its\\s+|the\\s+)?scope|longer\\s+than\\s+(the\\s+)?scope)", "flags": "i" },
+          { "kind": "regex", "pattern": "(null|nullable|optional|absence)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cpp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

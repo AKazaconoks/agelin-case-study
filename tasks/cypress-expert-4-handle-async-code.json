@@ -1,0 +1,36 @@
+{
+  "id": "cypress-expert-4-handle-async-code",
+  "category": "cypress-expert",
+  "source_url": "https://stackoverflow.com/questions/49980311/cypress-io-how-to-handle-async-code",
+  "title": "Cypress.io How to handle async code",
+  "prompt": "I'm in the middle of process of moving our old capybara tests to cypress.io as our application is going SPA way.\n\nIn our case we have over 2000 tests covering a lot of features.\nSo common pattern to test feature is to have an user with created and published offer. \n\nOn the beginning I wrote case where cypress were going trough page and clicking everything. It worked but I saw that offer create + publish took almost 1,5 minute to finish. And sometimes we need multiple offers. So we have a test which takes 5 minutes and we have 1999 left to rewrite.\n\nWe came up with REST API to create offer and user, basically shortcut for test env preparation.\n\nI came to the point where everything is working using `async/await`. So here's the thing. If I want to use normal async JS code with cypress I get `Error: Cypress detected that you returned a promise from a command while also invoking one or more cy commands in that promise.`\n\nHere's how it looks like:\n\n```\n    const faker = require('faker')\n    import User from '../../support/User';\n\n    describe('Toggle button for description offer', () => {\n      const user = new User({\n        first_name: faker.name.firstName(),\n        last_name: faker.name.firstName(),\n        email: `QA_${faker.internet.email()}`,\n        password: 'xxx'\n      })\n      let offer = null\n\n      before(async () => {\n        await user.createOnServer()\n        offer = await user.createOffer()\n        await offer.publish()\n      })\n\n      beforeEach(() => {\n        user.login()\n        cy.visit(`/offers/${offer.details.id}`)\n        cy.get('.offer-description__content button').as('showMoreButton')\n      })\n\n      it('XXX', function () {\n        ...some test\n      })\n    })\n```\n\nThis snippet works as expected. Firstly it fires before and creates whole env then when it's done it goes further to beforeEach and starts testing.\n\nNow I would like to merge before and beforeEach like\n\n```\n  before(async () => {\n    await user.createOnServer()\n    offer = await user.createOffer()\n    await offer.publish()\n    user.login()\n    cy.visit(`/offers/${offer.details.id}`)\n    cy.get('.offer-description__content button').as('showMoreButton')\n  })\n```\n\nWhich will fail because of async keyword.\nNow the question is: how to rewrite it to use async/await and cypress commands together? I tried to rewrite it with normal Promise but It won't work too ...\n\nAny help appreciated.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(cypress\\s+commands?\\s+(are\\s+)?not\\s+promises|commands?\\s+(are\\s+)?not\\s+(real\\s+)?promises)", "flags": "i" },
+          { "kind": "regex", "pattern": "(command\\s+queue|queue(d|s)?\\s+(for\\s+)?(later|execution)|enqueued)", "flags": "i" },
+          { "kind": "regex", "pattern": "(don'?t|do\\s+not|cannot|can't)\\s+(use|mix)\\s+async/?await", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "cy\\.intercept\\(", "flags": "" },
+          { "kind": "regex", "pattern": "cy\\.wait\\(\\s*['\"]@", "flags": "" },
+          { "kind": "regex", "pattern": "\\.as\\(\\s*['\"]\\w+['\"]\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "cy\\.request\\(", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cypress-expert",
+    "specialty_match": "Core Cypress async-chain pitfall — user mixes async/await with cy commands and hits the 'returned a promise from a command while also invoking cy commands' error. Requires explaining the command queue model, why async/await breaks it, and how to use cy.intercept + cy.wait (or cy.request) idiomatically for API setup.",
+    "votes": 53,
+    "accepted_answer_votes": 32
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

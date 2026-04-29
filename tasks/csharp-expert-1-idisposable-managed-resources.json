@@ -1,0 +1,40 @@
+{
+  "id": "so-538060-idisposable-managed-resources",
+  "category": "csharp-expert",
+  "source_url": "https://stackoverflow.com/questions/538060/proper-use-of-the-idisposable-interface",
+  "title": "Proper use of the IDisposable interface",
+  "prompt": "I know from reading [Microsoft documentation](https://learn.microsoft.com/dotnet/api/system.idisposable) that the \"primary\" use of the `IDisposable` interface is to clean up unmanaged resources.\n\nTo me, \"unmanaged\" means things like database connections, sockets, window handles, etc. But, I've seen code where the `Dispose()` method is implemented to free *managed* resources, which seems redundant to me, since the garbage collector should take care of that for you.\n\nFor example:\n\n```cs\npublic class MyCollection : IDisposable\n{\n    private List<String> _theList = new List<String>();\n    private Dictionary<String, Point> _theDict = new Dictionary<String, Point>();\n\n    // Die, clear it up! (free unmanaged resources)\n    public void Dispose()\n    {\n        _theList.clear();\n        _theDict.clear();\n        _theList = null;\n        _theDict = null;\n    }\n}\n```\n\nMy question is, does this make the garbage collector free memory used by `MyCollection` any faster than it normally would?\n\n---\n\n**Edit**: So far people have posted some good examples of using `IDisposable` to clean up unmanaged resources such as database connections and bitmaps. But suppose that `_theList` in the above code contained a million strings, and you wanted to free that memory *now*, rather than waiting for the garbage collector. Would the above code accomplish that?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(garbage\\s+collector|GC)\\s+(does|will|can)\\s+(not|n't)\\s+(free|collect|reclaim)\\s+(it|memory|the\\s+object)\\s+(any\\s+)?(faster|sooner)", "flags": "i" },
+          { "kind": "regex", "pattern": "(no|won't|will\\s+not|doesn't|does\\s+not)\\s+(make|cause|help)[^\\.]{0,80}(faster|sooner|earlier)", "flags": "i" },
+          { "kind": "regex", "pattern": "(setting|nulling|null(ing)?\\s+out)[^\\.]{0,60}(does\\s+nothing|has\\s+no\\s+effect|pointless|unnecessary|won't\\s+help)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "unmanaged\\s+resources?", "flags": "i" },
+          { "kind": "regex", "pattern": "(file\\s+handles?|database\\s+connections?|sockets?|window\\s+handles?|native\\s+(memory|resources?))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(implement|own(s|ing)?|hold(s|ing)?|contain(s|ing)?)[^\\.]{0,80}IDisposable", "flags": "i" },
+          { "kind": "regex", "pattern": "(cascade|chain|propagate|forward)\\s+(the\\s+)?(call\\s+to\\s+)?Dispose", "flags": "i" },
+          { "kind": "regex", "pattern": "Dispose\\s*\\(\\s*(bool|true|false)", "flags": "" },
+          { "kind": "regex", "pattern": "GC\\.SuppressFinalize", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "csharp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

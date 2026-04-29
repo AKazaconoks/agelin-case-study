@@ -1,0 +1,107 @@
+{
+  "id": "react-pro-2-usestate-stale-setinterval",
+  "category": "react-pro",
+  "source_url": "https://stackoverflow.com/questions/53024496/state-not-updating-when-using-react-state-hook-within-setinterval",
+  "prompt": "State not updating when using React state hook within setInterval\n\nI'm trying out the new React Hooks and have a Clock component with a `time` value which is supposed to increase every second. However, the value does not increase beyond one.\n\n```js\nfunction Clock() {\n  const [time, setTime] = React.useState(0);\n  React.useEffect(() => {\n    const timer = window.setInterval(() => {\n      setTime(time + 1);\n    }, 1000);\n    return () => {\n      window.clearInterval(timer);\n    };\n  }, []);\n\n  return (\n    <div>Seconds: {time}</div>\n  );\n}\n\nReactDOM.render(<Clock />, document.querySelector('#app'));\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "stale\\s+(closure|state|value)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "closure\\s+(captures|over|on)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "captured\\s+(value|state|the\\s+initial)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "old\\s+value\\s+of\\s+time",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "setTime\\s*\\(\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "setTime\\s*\\(\\s*prev",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(functional|updater|callback)\\s+(form|update|argument)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "prev(State|Time|Value|Count)?\\s*=>",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "useEffect",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "useState",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "empty\\s+(array|dependency|deps)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "\\[\\s*\\]",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(only|once)\\s+(runs|run|called|executed|on\\s+mount)",
+            "flags": "i"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "react-pro",
+    "specialty_match": "Classic React Hooks closure pitfall — useState + setInterval inside useEffect with empty deps captures stale state. Requires understanding of functional updater form of setState and how closures interact with useEffect dependencies.",
+    "votes": 286
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

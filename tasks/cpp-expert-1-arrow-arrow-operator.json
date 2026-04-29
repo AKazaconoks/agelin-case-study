@@ -1,0 +1,38 @@
+{
+  "id": "so-1642028-arrow-arrow-operator",
+  "category": "cpp-expert",
+  "source_url": "https://stackoverflow.com/questions/1642028/what-is-the-operator-in-c-c",
+  "title": "What is the '-->' operator in C/C++?",
+  "prompt": "After reading [Hidden Features and Dark Corners of C++/STL](http://groups.google.com/group/comp.lang.c++.moderated/msg/33f173780d58dd20) on `comp.lang.c++.moderated`, I was completely surprised that the following snippet compiled and worked in both Visual Studio 2008 and G++ 4.4. I would assume this is also valid C since it works in GCC as well.\n\nHere's the code:\n\n```cpp\n#include <stdio.h>\nint main()\n{\n    int x = 10;\n    while (x --> 0) // x goes to 0\n    {\n        printf(\"%d \", x);\n    }\n}\n```\n\nOutput:\n\n```\n9 8 7 6 5 4 3 2 1 0\n```\n\nWhere is this defined in the standard, and where has it come from?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(not\\s+(an?\\s+)?operator|two\\s+(separate\\s+)?operators|isn'?t\\s+(an?\\s+)?operator)", "flags": "i" },
+          { "kind": "regex", "pattern": "(post(-|\\s)?(decrement|fix)|--\\s*(and|then)\\s*>)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "x\\s*--\\s*>\\s*0", "flags": "" },
+          { "kind": "regex", "pattern": "\\(\\s*x\\s*--\\s*\\)\\s*>\\s*0", "flags": "" },
+          { "kind": "regex", "pattern": "(decrement(\\s+\\w+)?\\s+(and|then)\\s+compare|compare(s|d)?\\s+(the\\s+)?(old|original|previous)\\s+value)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(maximal\\s+munch|whitespace|token(iz|is)ation|lexer|lexical)", "flags": "i" },
+          { "kind": "regex", "pattern": "(greater(\\s|-)than|>\\s*operator)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cpp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

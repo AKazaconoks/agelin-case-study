@@ -1,0 +1,41 @@
+{
+  "id": "golang-pro-4-closure-goroutine-loop-variable",
+  "category": "golang-pro",
+  "source_url": "https://stackoverflow.com/questions/25919213/why-does-go-handle-closures-differently-in-goroutines",
+  "title": "Why does Go handle closures differently in goroutines?",
+  "prompt": "Consider the following Go code (also on the [Go Playground](http://play.golang.org/p/Hmc46TwCCv)):\n\n```go\npackage main\n\nimport \"fmt\"\nimport \"time\"\n\nfunc main() {\n    for _, s := range []string{\"foo\", \"bar\"} {\n        x := s\n        func() {\n            fmt.Printf(\"s: %s\\n\", s)\n            fmt.Printf(\"x: %s\\n\", x)\n        }()\n    }\n    fmt.Println()\n    for _, s := range []string{\"foo\", \"bar\"} {\n        x := s\n        go func() {\n            fmt.Printf(\"s: %s\\n\", s)\n            fmt.Printf(\"x: %s\\n\", x)\n        }()\n    }\n    time.Sleep(time.Second)\n}\n```\n\nThis code produces the following output:\n\n```\ns: foo\nx: foo\ns: bar\nx: bar\n\ns: bar\nx: foo\ns: bar\nx: bar\n```\n\nAssuming this isn't some odd compiler bug, I'm curious why a) the value of s is interpreted differently in the goroutine version then in the regular func call and b) and why assigning it to a local variable inside the loop works in both cases.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(closure(s)?\\s+(capture|reference|are)\\s+.*\\b(reference|by\\s+reference|variable))", "flags": "i" },
+          { "kind": "regex", "pattern": "(lexical(ly)?\\s+scoped|reference\\s+to\\s+the\\s+(same\\s+)?variable|not\\s+a\\s+copy)", "flags": "i" },
+          { "kind": "regex", "pattern": "(reuses?\\s+the\\s+same\\s+variable|same\\s+variable\\s+(across|in\\s+each)\\s+iteration)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(race\\s+condition|data\\s+race)", "flags": "i" },
+          { "kind": "regex", "pattern": "(loop\\s+(may\\s+)?(finish|complet|advanc)|by\\s+the\\s+time\\s+(the\\s+)?goroutine(s)?)", "flags": "i" },
+          { "kind": "regex", "pattern": "(asynchronous(ly)?|deferred|scheduled\\s+later|may\\s+(start|run|execute)\\s+(after|later))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "go\\s+func\\s*\\(\\s*\\w+", "flags": "" },
+          { "kind": "regex", "pattern": "(pass(ing)?\\s+(it\\s+)?(as\\s+)?(an\\s+)?(parameter|argument)|argument\\s+to\\s+the\\s+(closure|goroutine|func))", "flags": "i" },
+          { "kind": "regex", "pattern": "(:=\\s*s|x\\s*:=\\s*s|local\\s+(copy|variable))", "flags": "i" },
+          { "kind": "regex", "pattern": "(Go\\s+1\\.22|per[- ]iteration\\s+(scope|variable))", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "golang-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

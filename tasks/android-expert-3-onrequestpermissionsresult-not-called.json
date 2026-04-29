@@ -1,0 +1,33 @@
+{
+  "id": "so-32714787-onrequestpermissionsresult-not-called",
+  "category": "android-expert",
+  "source_url": "https://stackoverflow.com/questions/32714787/android-m-permissions-onrequestpermissionsresult-not-being-called",
+  "title": "Android M Permissions: onRequestPermissionsResult() not being called",
+  "prompt": "I'm updating our app to use the new M runtime permissions system.\nIt's all working except for onRequestPermissionsResult(). I need to check a permission on a button press, and if it's successful, send a text message. When I grant permission to do it, the dialog closes, but it doesn't trigger the Send Text until I press the button again.\n\nI've debugged and set breakpoints in the onRequestPermissionsResult() method but it never goes into it.\n\nThis method gets called first:\n\n```java\n    private void askForPermission() {\n    String[] permissions = new String[]{Manifest.permission.SEND_SMS};\n    ActivityCompat.requestPermissions(getActivity(), permissions, PERMISSIONS_CODE);\n}\n```\n\nAnd then my callback looks like this:\n\n```java\n    @Override\npublic void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {\n    super.onRequestPermissionsResult(requestCode, permissions, grantResults);\n\n    if (requestCode == PERMISSIONS_CODE) {\n        for (int i = 0; i < permissions.length; i++) {\n            String permission = permissions[i];\n            int grantResult = grantResults[i];\n\n            if (permission.equals(Manifest.permission.SEND_SMS)) {\n                if (grantResult == PackageManager.PERMISSION_GRANTED) {\n                    onPPSButtonPress();\n                } else {\n                    requestPermissions(new String[]{Manifest.permission.SEND_SMS}, PERMISSIONS_CODE);\n                }\n            }\n        }\n    }\n}\n```\n\nHas anybody run into a similar issue?\nAppreciate any help with this.\nThanks\n\nExplain why `onRequestPermissionsResult` is not being invoked on the Fragment and how to fix it.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "ActivityCompat\\.requestPermissions\\(\\s*getActivity", "flags": "" },
+          { "kind": "regex", "pattern": "(call(ed|ing)?|use|invok)\\w*\\s+(on\\s+)?(the\\s+)?(parent\\s+)?activity", "flags": "i" },
+          { "kind": "regex", "pattern": "(routes?|dispatch|deliver).{0,30}(activity)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "requestPermissions\\(\\s*(new\\s+String|permissions|arrayOf)", "flags": "" },
+          { "kind": "regex", "pattern": "(use|call)\\s+(this\\.)?requestPermissions\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "Fragment\\.requestPermissions|fragment'?s?\\s+requestPermissions", "flags": "i" },
+          { "kind": "regex", "pattern": "registerForActivityResult|ActivityResultContracts", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "android-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

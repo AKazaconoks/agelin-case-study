@@ -1,0 +1,43 @@
+{
+  "id": "javascript-pro-4-this-keyword-binding",
+  "category": "javascript-pro",
+  "source_url": "https://stackoverflow.com/questions/3127429/how-does-the-this-keyword-work-and-when-should-it-be-used",
+  "title": "How does the \"this\" keyword work, and when should it be used?",
+  "prompt": "I am looking to find a clear explanation of what the \"this\" keyword does, and how to use it correctly.\n\nIt seems to behave strangely, and I don't fully understand why.\n\nHow does `this` work and when should it be used?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(how|where)\\s+(the\\s+)?function\\s+is\\s+called", "flags": "i" },
+          { "kind": "regex", "pattern": "(call[- ]?site|invocation\\s+(site|context))", "flags": "i" },
+          { "kind": "regex", "pattern": "depends\\s+on\\s+how\\s+(the\\s+function|it)\\s+is\\s+(called|invoked)", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bdetermined\\s+(at\\s+)?(call|run)[- ]?time\\b", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bbind\\b", "flags": "" },
+          { "kind": "regex", "pattern": "\\.call\\s*\\(|\\.apply\\s*\\(", "flags": "" },
+          { "kind": "regex", "pattern": "arrow\\s+function", "flags": "i" },
+          { "kind": "regex", "pattern": "lexical(ly)?\\s+(scoped|bound)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(method\\s+(call|invocation)|object\\s+(before|owns))", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bnew\\s+(keyword|operator|binding)\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bglobal(\\s+object)?\\b|\\bwindow\\b|\\bundefined\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "strict\\s+mode", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "javascript-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "postgres-pro-1-select-first-row-per-group",
+  "category": "postgres-pro",
+  "source_url": "https://stackoverflow.com/questions/3800551/select-first-row-in-each-group-by-group",
+  "title": "Select first row in each GROUP BY group?",
+  "prompt": "I'd like to select the first row of each set of rows grouped with a `GROUP BY`.\n\nSpecifically, if I've got a `purchases` table that looks like this:\n\n```sql\nSELECT * FROM purchases;\n```\n\n**My Output:**\n\n| id | customer | total |\n|----|----------|-------|\n| 1  | Joe      | 5     |\n| 2  | Sally    | 3     |\n| 3  | Joe      | 2     |\n| 4  | Sally    | 1     |\n\nI'd like to query for the `id` of the largest purchase (`total`) made by each `customer`. Something like this:\n\n```sql\nSELECT FIRST(id), customer, FIRST(total)\nFROM  purchases\nGROUP BY customer\nORDER BY total DESC;\n```\n\n**Expected Output:**\n\n| FIRST(id) | customer | FIRST(total) |\n|-----------|----------|--------------|\n| 1         | Joe      | 5            |\n| 2         | Sally    | 3            |\n\nWhat is the recommended approach in PostgreSQL?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "DISTINCT\\s+ON", "flags": "i" },
+          { "kind": "regex", "pattern": "ROW_NUMBER\\s*\\(\\s*\\)\\s*OVER", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "DISTINCT\\s+ON\\s*\\(\\s*customer\\s*\\)", "flags": "i" },
+          { "kind": "regex", "pattern": "PARTITION\\s+BY\\s+customer", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "ORDER\\s+BY\\s+customer\\s*,\\s*total\\s+DESC", "flags": "i" },
+          { "kind": "regex", "pattern": "ORDER\\s+BY\\s+.*total\\s+DESC", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(index|CREATE\\s+INDEX)", "flags": "i" },
+          { "kind": "regex", "pattern": "(customer\\s*,\\s*total\\s+DESC)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "postgres-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

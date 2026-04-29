@@ -1,0 +1,42 @@
+{
+  "id": "elasticsearch-expert-1-query-return-all-records",
+  "category": "elasticsearch-expert",
+  "source_url": "https://stackoverflow.com/questions/8829468/elasticsearch-query-to-return-all-records",
+  "title": "Elasticsearch query to return all records",
+  "prompt": "I have a small database in Elasticsearch and for testing purposes would like to pull all records back. I am attempting to use a URL of the form...\n\n```\nhttp://localhost:9200/foo/_search?pretty=true&q={'matchAll':{''}}\n```\n\nCan someone give me the URL you would use to accomplish this, please?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "match_all", "flags": "" },
+          { "kind": "regex", "pattern": "\"match_all\"\\s*:\\s*\\{\\s*\\}", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "_search", "flags": "" },
+          { "kind": "regex", "pattern": "/_search", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "size", "flags": "i" },
+          { "kind": "regex", "pattern": "scroll", "flags": "i" },
+          { "kind": "regex", "pattern": "search_after", "flags": "i" },
+          { "kind": "regex", "pattern": "10[,.\\s]?000", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "elasticsearch-expert",
+    "specialty_match": "Core Elasticsearch Query DSL question — how to retrieve all documents from an index. Requires knowing the match_all query, the _search endpoint, and the index.max_result_window default of 10000 (with scroll API or search_after for larger result sets). Operationally fundamental ES knowledge.",
+    "votes": 637,
+    "accepted_answer_votes": 924
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "python-pro-3-slots-memory",
+  "category": "python-pro",
+  "source_url": "https://stackoverflow.com/questions/472000/usage-of-slots",
+  "title": "Usage of __slots__?",
+  "prompt": "Usage of __slots__?\n\nWhat is the purpose of `__slots__` in Python — especially with respect to when I would want to use it, and when not?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(memory|RAM|footprint)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "__dict__",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "(prevents?|avoids?|skips?|eliminat\\w*)\\s+(the\\s+)?(per[-\\s]?instance\\s+)?(__?dict__?|attribute\\s+dict)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(no|without)\\s+(per[-\\s]?instance\\s+)?dict",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(many|millions?|thousands?|large\\s+number)\\s+(of\\s+)?(instances|objects)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "when\\s+(you|you'?re)\\s+(creat\\w+|allocat\\w+|instantiat\\w+|hav\\w+)\\s+(many|lots|thousands|millions)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(huge|massive|tons\\s+of)\\s+(number\\s+of\\s+)?(instances|objects)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(can'?t|cannot|prevents?|disallows?|forbids?)\\s+(adding|new|dynamic|arbitrary|setting)\\s+(attributes|attrs|new\\s+attributes)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(dynamic|arbitrary)\\s+attribute\\s+(creation|assignment)\\s+(is\\s+)?(prevent|disallow|disabl)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(no\\s+longer|won'?t|will\\s+not)\\s+be\\s+able\\s+to\\s+(set|add)\\s+attributes",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "AttributeError",
+            "flags": ""
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "__slots__\\s*=\\s*[\\(\\[]",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "class\\s+\\w+.*:\\s*[\\r\\n]+\\s*__slots__",
+            "flags": "is"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "python-pro",
+    "specialty_match": "__slots__ is a memory-management/optimization feature — directly maps to python-pro's 'Memory Management: write memory-efficient code, with deep understanding of Python's object model'.",
+    "votes": 1305
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

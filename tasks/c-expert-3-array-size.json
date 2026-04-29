@@ -1,0 +1,31 @@
+{
+  "id": "c-expert-3-array-size",
+  "category": "c-expert",
+  "source_url": "https://stackoverflow.com/questions/37538/how-do-i-determine-the-size-of-my-array-in-c",
+  "title": "How do I determine the size of my array in C?",
+  "prompt": "How do I determine the size of my array in C?\n\nThat is, the number of elements the array can hold?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "sizeof\\s*\\(\\s*\\w+\\s*\\)\\s*/\\s*sizeof\\s*\\(\\s*\\w+\\s*(\\[\\s*0\\s*\\])?\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "sizeof\\(.+\\)\\s*/\\s*sizeof\\(.+\\[0\\]\\)", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(decay(s|ed|ing)?|adjusted)\\s+(in)?to\\s+(a\\s+)?pointer", "flags": "i" },
+          { "kind": "regex", "pattern": "(when|if)\\s+(the\\s+)?array\\s+(is\\s+)?(passed|received)\\s+(to|as|by)\\s+(a\\s+)?(function|parameter)", "flags": "i" },
+          { "kind": "regex", "pattern": "(only\\s+works|works\\s+only|will\\s+not\\s+work|won't\\s+work|doesn't\\s+work)\\s+(in|inside|within|when|for)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "c-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

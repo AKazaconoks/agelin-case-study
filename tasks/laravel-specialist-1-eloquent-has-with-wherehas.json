@@ -1,0 +1,50 @@
+{
+  "id": "laravel-specialist-1-eloquent-has-with-wherehas",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/30231862/laravel-eloquent-has-with-wherehas-what-do-they-mean",
+  "title": "Laravel - Eloquent \"Has\", \"With\", \"WhereHas\" - What do they mean?",
+  "prompt": "I've found the concept and meaning behind these methods to be a little confusing, is it possible for somebody to explain to me what the difference between `has` and `with` is, in the context of an example (if possible)?\n\nGiven a `User > hasMany > Post` relationship, please explain what `with()`, `has()`, and `whereHas()` each do, when to use them, and how they differ — especially with respect to eager loading and the N+1 query problem.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "with\\s*\\(.*\\)\\s*(is\\s+)?(for\\s+)?eager\\s+loading", "flags": "is" },
+          { "kind": "regex", "pattern": "eager\\s+load(ing)?", "flags": "i" },
+          { "kind": "regex", "pattern": "(preload|pre-load)\\s+(the\\s+)?relation", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "has\\s*\\(.*\\).*(filter|filters|filtering|only|restrict)", "flags": "is" },
+          { "kind": "regex", "pattern": "(at\\s+least\\s+one|exists?\\s+at\\s+least|having\\s+(at\\s+least\\s+)?one)\\s+related", "flags": "i" },
+          { "kind": "regex", "pattern": "models?\\s+that\\s+have\\s+(at\\s+least\\s+one\\s+)?(related|relation|posts?|comments?|child)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "whereHas\\s*\\(.*(additional|extra|further)\\s+(filter|condition|constraint|where)", "flags": "is" },
+          { "kind": "regex", "pattern": "whereHas.*closure|whereHas.*(callback|function\\s*\\()", "flags": "is" },
+          { "kind": "regex", "pattern": "(specify|add|apply)\\s+(additional|extra|further)\\s+(filter|where|condition)s?\\s+(on|to|for)\\s+(the\\s+)?relat", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "N\\s*\\+\\s*1", "flags": "" },
+          { "kind": "regex", "pattern": "(one|single|1)\\s+(additional\\s+)?(query|db\\s+query|database\\s+query)\\s+(instead|rather)", "flags": "i" },
+          { "kind": "regex", "pattern": "(reduce|fewer|avoid)\\s+(database\\s+|db\\s+)?queries", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "laravel-specialist",
+    "specialty_match": "Eloquent ORM — distinguishing eager loading (with), existence filtering (has), and constrained existence filtering (whereHas). Canonical Laravel N+1 prevention question. Highly operational, Laravel-specific.",
+    "votes": 405
+  }
+}

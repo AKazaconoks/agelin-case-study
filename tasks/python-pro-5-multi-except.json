@@ -1,0 +1,73 @@
+{
+  "id": "python-pro-5-multi-except",
+  "category": "python-pro",
+  "source_url": "https://stackoverflow.com/questions/6470428/how-to-catch-multiple-exceptions-in-one-line-block",
+  "title": "How can I catch multiple exceptions in one line? (in the \"except\" block)",
+  "prompt": "How can I catch multiple exceptions in one line? (in the \"except\" block)\n\nI know that I can do:\n\n```\ntry:\n    # do something that may fail\nexcept:\n    # do this if ANYTHING goes wrong\n```\n\nI can also do this:\n\n```\ntry:\n    # do something that may fail\nexcept IDontLikeYouException:\n    # say please\nexcept YouAreTooShortException:\n    # stand on a ladder\n```\n\nBut if I want to do the same thing inside two different exceptions, the best I can think of right now is to do this:\n\n```\ntry:\n    # do something that may fail\nexcept IDontLikeYouException:\n    # say please\nexcept YouAreBeingMeanException:\n    # say please\n```\n\nIs there a way that I can do something like this (since the action to take in both exceptions is to `say please`):\n\n```\ntry:\n    # do something that may fail\nexcept IDontLikeYouException, YouAreBeingMeanException:\n    # say please\n```\n\nNow this really won't work, as it matches the syntax for:\n\n```\ntry:\n    # do something that may fail\nexcept Exception, e:\n    # say please\n```\n\nSo, my effort to catch the two distinct exceptions doesn't exactly come through.\n\nIs there a way to do this?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "except\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "tuple\\s+of\\s+(exception\\s+)?(types|classes)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "except\\s*\\(\\s*IDontLikeYouException\\s*,\\s*YouAreBeingMeanException\\s*\\)",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "except\\s+\\(\\s*\\w+Exception\\s*,\\s*\\w+Exception\\s*\\)\\s*(as\\s+\\w+)?\\s*:",
+            "flags": ""
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "\\bas\\s+\\w+\\b",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "(Python\\s*3|PEP\\s*3110|the\\s+comma\\s+syntax\\s+(is\\s+)?(deprecated|removed|gone))",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(except\\s+Exception\\s+as\\s+e|except\\s+\\w+Error\\s+as\\s+\\w+)",
+            "flags": ""
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "python-pro",
+    "specialty_match": "Operational refactor task on idiomatic Python error-handling syntax — directly matches python-pro's 'Robust Error Handling' and PEP-8/idiomatic-code competencies.",
+    "votes": 3965
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

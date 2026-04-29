@@ -1,0 +1,30 @@
+{
+  "id": "typescript-pro-4-unknown-vs-any",
+  "category": "typescript-pro",
+  "source_url": "https://stackoverflow.com/questions/51439843/unknown-vs-any",
+  "title": "'unknown' vs. 'any'",
+  "prompt": "TypeScript 3.0 introduces `unknown` type, according to their wiki:\n\n> unknown is now a reserved type name, as it is now a built-in type.\n> Depending on your intended use of unknown, you may want to remove the\n> declaration entirely (favoring the newly introduced unknown type), or\n> rename it to something else.\n\nWhat is difference between `unknown` and `any`? When should we use `unknown` over `any`?",
+  "metadata": { "agent": "typescript-pro" },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "type-?safe\\s+counterpart\\s+of\\s+any", "flags": "i" },
+          { "kind": "regex", "pattern": "anything\\s+is\\s+assignable\\s+to\\s+unknown", "flags": "i" },
+          { "kind": "regex", "pattern": "unknown\\s+(is(n't|\\s+not))\\s+assignable\\s+to\\s+(anything|any\\s+other\\s+type)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(narrow|narrowing|type\\s+(assertion|guard|check)|control\\s+flow)", "flags": "i" },
+          { "kind": "regex", "pattern": "(no\\s+operations\\s+(are\\s+)?permitted|cannot\\s+(call|use|access)\\s+(properties|methods)?)\\s+on\\s+(an\\s+)?unknown", "flags": "i" },
+          { "kind": "regex", "pattern": "must\\s+(perform|do)\\s+(some\\s+(type\\s+)?of\\s+)?(check|narrowing|assertion)\\s+before", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "so-35578083-ngshow-nghide-equivalent",
+  "category": "case-study",
+  "metadata": {
+    "agent": "angular-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/35578083/what-is-the-equivalent-of-ngshow-and-nghide-in-angular-2",
+  "title": "What is the equivalent of ngShow and ngHide in Angular 2+?",
+  "prompt": "I have a number of elements that I want to be visible under certain conditions.\n\nIn AngularJS I would write\n\n```html\n<div ng-show=\"myVar\">stuff</div>\n```\n\nHow can I do this in Angular 2+?\n\nCover the available approaches and the trade-offs between them — specifically the difference between removing the element from the DOM versus only hiding it visually, and when each is appropriate.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\*ngIf", "flags": "" },
+          { "kind": "regex", "pattern": "ngIf", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\[hidden\\]", "flags": "" },
+          { "kind": "regex", "pattern": "\\[style\\.display\\]", "flags": "" },
+          { "kind": "regex", "pattern": "(display:\\s*none|display\\s*:\\s*none)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(remove[ds]?|adds?|destroy(ed|s)?)\\s+(.{0,40}\\s+)?(from\\s+)?(the\\s+)?DOM", "flags": "is" },
+          { "kind": "regex", "pattern": "(structural\\s+directive)", "flags": "i" },
+          { "kind": "regex", "pattern": "(hides?|hidden)\\s+(it\\s+)?(visually|with\\s+CSS)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 2500, "maxCostUsd": 0.03, "maxDurationSec": 45, "maxToolCalls": 2 }
+}

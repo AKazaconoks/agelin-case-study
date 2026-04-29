@@ -1,0 +1,38 @@
+{
+  "id": "so-35763730-constructor-vs-ngoninit",
+  "category": "case-study",
+  "metadata": {
+    "agent": "angular-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/35763730/difference-between-constructor-and-ngoninit",
+  "title": "Difference between Constructor and ngOnInit",
+  "prompt": "Angular provides life cycle hook `ngOnInit` by default.\n\nWhy should `ngOnInit` be used, if we already have a `constructor`?\n\nExplain the underlying difference between the two — when each fires relative to the component's life cycle, what state of the component you can rely on inside each, and which initialization work belongs in which place. In particular, address `@Input()`-bound properties and dependency injection.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "constructor.*(class\\s+is\\s+instantiated|when\\s+the\\s+(class|component)\\s+is\\s+(created|constructed|instantiated)|JavaScript|TypeScript|language\\s+feature)", "flags": "is" },
+          { "kind": "regex", "pattern": "(dependency\\s+injection|inject(ing)?\\s+dependencies|DI)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "ngOnInit.*(life\\s*cycle|lifecycle|after\\s+(angular\\s+)?(has\\s+)?(initialized|set\\s+up|finished)|after\\s+(the\\s+)?inputs?|after\\s+(data-bound\\s+)?inputs?)", "flags": "is" },
+          { "kind": "regex", "pattern": "(called|invoked|run|fired)\\s+by\\s+Angular", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "@?Input(\\(\\))?", "flags": "" },
+          { "kind": "regex", "pattern": "input\\s+(propert(y|ies)|binding)", "flags": "i" },
+          { "kind": "regex", "pattern": "(input\\s+)?(values?|propert(y|ies))\\s+(are\\s+)?(not\\s+)?available", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3000, "maxCostUsd": 0.03, "maxDurationSec": 45, "maxToolCalls": 2 }
+}

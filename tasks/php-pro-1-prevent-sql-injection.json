@@ -1,0 +1,46 @@
+{
+  "id": "php-pro-1-prevent-sql-injection",
+  "category": "php-pro",
+  "source_url": "https://stackoverflow.com/questions/60174/how-can-i-prevent-sql-injection-in-php",
+  "title": "How can I prevent SQL injection in PHP?",
+  "prompt": "If user input is inserted without modification into an SQL query, then the application becomes vulnerable to [SQL injection](https://stackoverflow.com/a/332367/), like in the following example:\n\n```php\n$unsafe_variable = $_POST['user_input']; \n\nmysql_query(\"INSERT INTO `table` (`column`) VALUES ('$unsafe_variable')\");\n```\n\nThat's because the user can input something like `value'); DROP TABLE table;--`, and the query becomes:\n\n```\nINSERT INTO `table` (`column`) VALUES('value'); DROP TABLE table;--')\n```\n\nWhat can be done to prevent this from happening?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(prepared\\s+statement|parameterized\\s+quer(y|ies)|parameter\\s+binding)", "flags": "i" },
+          { "kind": "regex", "pattern": "(bind(_param|Param|Value)?|placeholder)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bPDO\\b", "flags": "" },
+          { "kind": "regex", "pattern": "\\bmysqli\\b", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(->\\s*prepare|::prepare|prepare\\s*\\()", "flags": "i" },
+          { "kind": "regex", "pattern": "(execute|->execute|bindParam|bindValue|bind_param)", "flags": "" },
+          { "kind": "regex", "pattern": "(:\\w+|\\?)", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(ATTR_EMULATE_PREPARES|emulate[_\\s]?prepares|setAttribute)", "flags": "i" },
+          { "kind": "regex", "pattern": "(separat(e|ion|es)\\s+(of\\s+)?(data|values)\\s+(from|and)\\s+(SQL|quer))", "flags": "i" },
+          { "kind": "regex", "pattern": "(deprecat(ed|e)|removed|don't\\s+use|stop\\s+using)\\s+.{0,30}mysql_", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "php-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "elasticsearch-expert-5-aggregation-show-all-buckets",
+  "category": "elasticsearch-expert",
+  "source_url": "https://stackoverflow.com/questions/22927098/show-all-elasticsearch-aggregation-results-buckets-and-not-just-10",
+  "title": "Show all Elasticsearch aggregation results/buckets and not just 10",
+  "prompt": "I'm trying to list all buckets on an aggregation, but it seems to be showing only the first 10.\n\nMy search:\n\n```\ncurl -XPOST \"http://localhost:9200/imoveis/_search?pretty=1\" -d'\n{\n   \"size\": 0, \n   \"aggregations\": {\n      \"bairro_count\": {\n         \"terms\": {\n            \"field\": \"bairro.raw\"\n         }\n      }\n   }\n}'\n```\n\nReturns:\n\n```\n{\n  \"took\" : 2,\n  \"timed_out\" : false,\n  \"_shards\" : {\n    \"total\" : 5,\n    \"successful\" : 5,\n    \"failed\" : 0\n  },\n  \"hits\" : {\n    \"total\" : 16920,\n    \"max_score\" : 0.0,\n    \"hits\" : [ ]\n  },\n  \"aggregations\" : {\n    \"bairro_count\" : {\n      \"buckets\" : [ {\n        \"key\" : \"Barra da Tijuca\",\n        \"doc_count\" : 5812\n      }, {\n        \"key\" : \"Centro\",\n        \"doc_count\" : 1757\n      }, {\n        \"key\" : \"Recreio dos Bandeirantes\",\n        \"doc_count\" : 1027\n      }, {\n        \"key\" : \"Ipanema\",\n        \"doc_count\" : 927\n      }, {\n        \"key\" : \"Copacabana\",\n        \"doc_count\" : 842\n      }, {\n        \"key\" : \"Leblon\",\n        \"doc_count\" : 833\n      }, {\n        \"key\" : \"Botafogo\",\n        \"doc_count\" : 594\n      }, {\n        \"key\" : \"Campo Grande\",\n        \"doc_count\" : 456\n      }, {\n        \"key\" : \"Tijuca\",\n        \"doc_count\" : 361\n      }, {\n        \"key\" : \"Flamengo\",\n        \"doc_count\" : 328\n      } ]\n    }\n  }\n}\n```\n\nI have much more than 10 keys for this aggregation. In this example I'd have 145 keys, and I want the count for each of them. Is there some pagination on buckets? Can I get all of them?\n\nI'm using Elasticsearch 1.1.0",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\"size\"\\s*:\\s*\\d+", "flags": "" },
+          { "kind": "regex", "pattern": "size\\s*:\\s*\\d+", "flags": "" },
+          { "kind": "regex", "pattern": "size\\s+(parameter|setting|option)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "terms", "flags": "" },
+          { "kind": "regex", "pattern": "terms\\s+aggregation", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "composite", "flags": "i" },
+          { "kind": "regex", "pattern": "size.*0", "flags": "is" },
+          { "kind": "regex", "pattern": "(default|defaults).*10", "flags": "i" },
+          { "kind": "regex", "pattern": "Integer\\.MAX_VALUE", "flags": "" },
+          { "kind": "regex", "pattern": "all\\s+buckets", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "elasticsearch-expert",
+    "specialty_match": "Terms aggregation question — how to retrieve more than the default 10 buckets. Requires knowing the `size` parameter inside the terms aggregation (distinct from the top-level `size`), its default of 10, the historical use of `size: 0` for unlimited (deprecated/removed in later versions), and the modern composite aggregation for true pagination over all buckets. Core ES aggregations knowledge.",
+    "votes": 240,
+    "accepted_answer_votes": 274
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

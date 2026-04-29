@@ -1,0 +1,38 @@
+{
+  "id": "so-610245-template-typename-keywords",
+  "category": "cpp-expert",
+  "source_url": "https://stackoverflow.com/questions/610245/where-and-why-do-i-have-to-put-the-template-and-typename-keywords",
+  "title": "Where and why do I have to put the \"template\" and \"typename\" keywords?",
+  "prompt": "In templates, where and why do I have to put `typename` and `template` on dependent names?\nWhat exactly are dependent names anyway?\n\nI have the following code:\n\n```cpp\ntemplate <typename T, typename Tail> // Tail will be a UnionNode too.\nstruct UnionNode : public Tail {\n    // ...\n    template<typename U> struct inUnion {\n        // Q: where to add typename/template here?\n        typedef Tail::inUnion<U> dummy; \n    };\n    template< > struct inUnion<T> { };\n};\ntemplate <typename T> // For the last node Tn.\nstruct UnionNode<T, void> {\n    // ...\n    template<typename U> struct inUnion; // intentionally not defined\n    template< > struct inUnion<T> { };   // specialization only for T\n};\n```\n\nThe problem I have is in the `typedef Tail::inUnion<U> dummy` line. I'm fairly certain that `inUnion` is a dependent name, and VC++ is quite right in choking on it.\n\nI also know that I should be able to add `template` somewhere to tell the compiler that `inUnion` is a *template-id*, but where exactly? Should it then assume that `inUnion` is a class template, i.e. `inUnion<U>` names a type and not a function?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "dependent\\s+name", "flags": "i" },
+          { "kind": "regex", "pattern": "(depend(s|ing)?\\s+on\\s+(a\\s+)?template\\s+(parameter|argument))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "typename\\s+Tail::(template\\s+)?inUnion", "flags": "" },
+          { "kind": "regex", "pattern": "Tail::template\\s+inUnion", "flags": "" },
+          { "kind": "regex", "pattern": "typename\\s+\\w+::template\\s+\\w+", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(assume(s|d)?\\s+(.*\\s+)?(is\\s+)?(not\\s+a\\s+type|non-?type|a\\s+(non-?type|value)))", "flags": "i" },
+          { "kind": "regex", "pattern": "(disambiguat(e|ion)|tell(s)?\\s+the\\s+compiler)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cpp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

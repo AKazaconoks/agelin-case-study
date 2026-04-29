@@ -1,0 +1,47 @@
+{
+  "id": "expo-react-native-expert-2-missing-purpose-string-infoplist",
+  "category": "expo-react-native-expert",
+  "source_url": "https://stackoverflow.com/questions/52002466/error-appstore-connect-missing-purpose-string-in-info-plist-file",
+  "title": "Error Appstore connect : Missing Purpose String in Info.plist File",
+  "prompt": "Error Appstore connect : Missing Purpose String in Info.plist File\n\nI've submitted my app for review to the App Store Connect. Although the app is still under review, I've received an email to inform me that I have to fix an error. Here is the content of the message:\n\n> Dear Developer,\n>\n> We identified one or more issues with a recent delivery for your app XXXXX. Your delivery was successful, but you may wish to correct the following issues in your next delivery:\n>\n> \"Missing Purpose String in Info.plist File. Your app's code references one or more APIs that access sensitive user data. The app's Info.plist file should contain a NSLocationAlwaysUsageDescription key with a user-facing purpose string explaining clearly and completely why your app needs the data. Starting spring 2019, all apps submitted to the App Store that access user data will be required to include a purpose string. If you're using external libraries or SDKs, they may reference APIs that require a purpose string. While your app might not use these APIs, a purpose string is still required. You can contact the developer of the library or SDK and request they release a version of their code that doesn't contain the APIs.\n>\n> After you've corrected the issues, you can use Xcode or Application Loader to upload a new binary to iTunes Connect.\n>\n> Best regards,\n>\n> The App Store Team\n\nMy app is fully built with Expo and I don't know how to access and modify the Info.plist.\n\nAny idea?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "infoPlist", "flags": "" },
+          { "kind": "regex", "pattern": "Info\\.plist", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "app\\.json", "flags": "" },
+          { "kind": "regex", "pattern": "app\\.config\\.(js|ts)", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "NSLocation(Always|WhenInUse|AlwaysAndWhenInUse)UsageDescription", "flags": "" },
+          { "kind": "regex", "pattern": "NS\\w+UsageDescription", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\"ios\"\\s*:", "flags": "" },
+          { "kind": "regex", "pattern": "ios\\s*:\\s*\\{", "flags": "" },
+          { "kind": "regex", "pattern": "expo\\.ios", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "expo-react-native-expert",
+    "specialty_match": "Expo deployment / App Store submission issue — requires knowledge of Expo's app.json/app.config.ts iOS infoPlist configuration, EAS Build/Submit workflow, and managed-workflow native config customization without ejecting.",
+    "votes": 211
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

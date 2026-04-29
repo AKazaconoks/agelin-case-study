@@ -1,0 +1,38 @@
+{
+  "id": "c-expert-2-function-pointers",
+  "category": "c-expert",
+  "source_url": "https://stackoverflow.com/questions/840501/how-do-function-pointers-in-c-work",
+  "title": "How do function pointers in C work?",
+  "prompt": "I had some experience lately with function pointers in C.\n\nSo going on with the tradition of answering your own questions, I decided to make a small summary of the very basics, for those who need a quick dive-in to the subject.\n\nExplain how to declare a function pointer, how to assign the address of an existing function to it, how to call the function through the pointer, how to pass a function pointer as a parameter to another function, and how to return a function pointer from a function. Show how a `typedef` can simplify the syntax.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\(\\s*\\*\\s*\\w+\\s*\\)\\s*\\(", "flags": "" },
+          { "kind": "regex", "pattern": "int\\s*\\(\\s*\\*\\s*\\w+\\s*\\)\\s*\\(", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\btypedef\\b", "flags": "" },
+          { "kind": "regex", "pattern": "typedef\\s+\\w+\\s*\\(\\s*\\*", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "&\\s*\\w+", "flags": "" },
+          { "kind": "regex", "pattern": "(address[- ]of|take(s)?\\s+the\\s+address|address\\s+of\\s+(the\\s+)?function)", "flags": "i" },
+          { "kind": "regex", "pattern": "(function\\s+name\\s+)?(decay(s)?|implicit(ly)?\\s+convert(s|ed)?)\\s+(in)?to\\s+(a\\s+)?pointer", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "c-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "golang-pro-5-defer-resource-leak-loop",
+  "category": "golang-pro",
+  "source_url": "https://stackoverflow.com/questions/45617758/proper-way-to-release-resources-with-defer-in-a-loop",
+  "title": "Proper way to release resources with defer in a loop?",
+  "prompt": "I need to make SQL queries to database in the loop:\n\n```go\nfor rows.Next() {\n\n   fields, err := db.Query(.....)\n   if err != nil {\n      // ...\n   }\n   defer fields.Close()\n\n   // do something with `fields`\n\n}\n```\n\nWhat will be better: leave all as is or move `defer` after loop:\n\n```go\nfor rows.Next() {\n\n   fields, err := db.Query(.....)\n   if err != nil {\n      // ...\n   }\n\n   // do something with `fields`\n}\n\ndefer fields.Close()\n```\n\nOr something else ?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(defer(red)?\\s+(calls?|functions?)?\\s+(run|execute|fire)\\s+(when|until|on)\\s+(the\\s+)?(enclosing\\s+)?function\\s+returns)", "flags": "i" },
+          { "kind": "regex", "pattern": "(defer\\s+(does\\s+not|won't|will\\s+not)\\s+(run|execute|fire)\\s+(at\\s+(the\\s+)?end\\s+of|until\\s+after)\\s+(the\\s+)?(loop|iteration))", "flags": "i" },
+          { "kind": "regex", "pattern": "(not\\s+(per[- ]iteration|each\\s+iteration|scoped\\s+to\\s+the\\s+loop)|(function|method)[- ]scoped)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(resources?\\s+(pile\\s+up|accumulate|leak|stack\\s+up)|leak(ing)?\\s+(resources?|connections?|file\\s+(handles|descriptors)))", "flags": "i" },
+          { "kind": "regex", "pattern": "(close\\s+(them\\s+)?at\\s+the\\s+end\\s+of\\s+each\\s+(loop\\s+)?iteration|close\\s+(it\\s+)?(explicitly|inside|within)\\s+the\\s+loop)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "fields\\.Close\\(\\)", "flags": "" },
+          { "kind": "regex", "pattern": "(extract(ing)?\\s+(the\\s+)?(loop\\s+)?body\\s+into\\s+(a\\s+)?(separate\\s+)?function|wrap(ping)?\\s+(the\\s+)?(loop\\s+)?body\\s+in\\s+(a\\s+)?function)", "flags": "i" },
+          { "kind": "regex", "pattern": "(call\\s+\\.Close\\(\\)\\s+(directly|explicitly|manually)|without\\s+defer)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "golang-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

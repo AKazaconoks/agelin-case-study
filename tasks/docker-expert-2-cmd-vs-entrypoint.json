@@ -1,0 +1,37 @@
+{
+  "id": "so-21553353-cmd-vs-entrypoint",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile",
+  "title": "What is the difference between CMD and ENTRYPOINT in a Dockerfile?",
+  "prompt": "In Dockerfiles there are two commands that look similar to me: `CMD` and `ENTRYPOINT`. But I guess that there is a (subtle?) difference between them - otherwise it would not make any sense to have two commands for the very same thing.\n\nThe documentation states for `CMD`-\n\n> The main purpose of a CMD is to provide defaults for an executing container.\n\nand for `ENTRYPOINT`:\n\n> An ENTRYPOINT helps you to configure a container that you can run as an executable.\n\nSo, what's the difference between those two commands?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(CMD\\s+(can\\s+be\\s+|is\\s+)?(easily\\s+)?(overrid|replac))", "flags": "i" },
+          { "kind": "regex", "pattern": "(CMD\\s+(provides|sets|specifies)\\s+(default|defaults))", "flags": "i" },
+          { "kind": "regex", "pattern": "(arguments?\\s+(after|to)\\s+(the\\s+)?(image|docker\\s+run)\\s+(override|replace)\\s+(the\\s+)?CMD)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(ENTRYPOINT\\s+(makes|configures|turns)[^\\n]*executable)", "flags": "i" },
+          { "kind": "regex", "pattern": "(arguments?\\s+(passed|given)\\s+to\\s+(the\\s+)?ENTRYPOINT)", "flags": "i" },
+          { "kind": "regex", "pattern": "(CMD\\s+(provides|are|is)\\s+(default\\s+)?(arguments?|args?)\\s+(to|for)\\s+(the\\s+)?ENTRYPOINT)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(exec(\\s+|-)form|shell(\\s+|-)form|JSON\\s+array|\\[\\s*\"[^\"]+\"\\s*\\])", "flags": "i" },
+          { "kind": "regex", "pattern": "--entrypoint", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": { "agent": "docker-expert" },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

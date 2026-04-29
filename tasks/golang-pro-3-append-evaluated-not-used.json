@@ -1,0 +1,40 @@
+{
+  "id": "golang-pro-3-append-evaluated-not-used",
+  "category": "golang-pro",
+  "source_url": "https://stackoverflow.com/questions/45004854/golang-append-evaluated-but-not-used",
+  "title": "golang append() evaluated but not used",
+  "prompt": "```go\nfunc main(){\n     var array [10]int\n     sliceA := array[0:5]\n     append(sliceA, 4)\n     fmt.Println(sliceA)\n}\n```\n\n> Error : append(sliceA, 4) evaluated but not used\n\nI don't Know why? The slice append operation is not run...",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "sliceA\\s*=\\s*append\\(sliceA\\s*,\\s*4\\)", "flags": "" },
+          { "kind": "regex", "pattern": "\\w+\\s*=\\s*append\\(\\w+\\s*,", "flags": "" },
+          { "kind": "regex", "pattern": "(assign|reassign|capture|store)\\s+(the\\s+)?(return(ed)?\\s+value|result)\\s+of\\s+append", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(append\\s+(returns|produces|yields)\\s+(a\\s+)?(new\\s+)?slice)", "flags": "i" },
+          { "kind": "regex", "pattern": "(does\\s+not\\s+(modify|mutate)\\s+(the\\s+)?(original|caller))", "flags": "i" },
+          { "kind": "regex", "pattern": "(passed\\s+by\\s+value|argument(s)?\\s+(are\\s+)?passed\\s+by\\s+value)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(return\\s+value\\s+(is\\s+)?(discarded|ignored|unused|not\\s+used))", "flags": "i" },
+          { "kind": "regex", "pattern": "(must\\s+(use|capture|assign)|return(ed)?\\s+value\\s+must)", "flags": "i" },
+          { "kind": "regex", "pattern": "(idiomatic\\s+(usage|pattern)|typical\\s+(usage|pattern))", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "golang-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

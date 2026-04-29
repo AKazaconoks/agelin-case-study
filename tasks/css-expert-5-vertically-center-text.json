@@ -1,0 +1,40 @@
+{
+  "id": "so-8865458-vertically-center-text",
+  "category": "case-study",
+  "metadata": {
+    "agent": "css-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/8865458/how-do-i-vertically-center-text-with-css",
+  "title": "How do I vertically center text with CSS?",
+  "prompt": "I have a `<div>` element which contains text and I want to align the contents of this `<div>` vertically center.\n\nHere is my `<div>` style:\n\n```css\n#box {\n  height: 170px;\n  width: 270px;\n  background: #000;\n  font-size: 48px;\n  color: #FFF;\n  text-align: center;\n}\n```\n\n```html\n<div id=\"box\">\n  Lorem ipsum dolor sit\n</div>\n```\n\nWhat is the best way to achieve this goal?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "line-height", "flags": "i" },
+          { "kind": "regex", "pattern": "display\\s*:\\s*flex", "flags": "i" },
+          { "kind": "regex", "pattern": "display\\s*:\\s*table(-cell)?", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "align-items\\s*:\\s*center", "flags": "i" },
+          { "kind": "regex", "pattern": "vertical-align\\s*:\\s*middle", "flags": "i" },
+          { "kind": "regex", "pattern": "line-height\\s*:\\s*[^;\\n]*(px|em|rem|%|\\d)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(single\\s+line|one\\s+line)", "flags": "i" },
+          { "kind": "regex", "pattern": "(multi(ple)?\\s+lines?|multiline)", "flags": "i" },
+          { "kind": "regex", "pattern": "(flex(box)?|table-cell|absolute\\s+positioning|transform)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

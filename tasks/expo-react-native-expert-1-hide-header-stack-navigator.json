@@ -1,0 +1,42 @@
+{
+  "id": "expo-react-native-expert-1-hide-header-stack-navigator",
+  "category": "expo-react-native-expert",
+  "source_url": "https://stackoverflow.com/questions/44701245/hide-header-in-stack-navigator-react-navigation",
+  "title": "Hide header in stack navigator React navigation",
+  "prompt": "Hide header in stack navigator React navigation\n\nI'm trying to switch screens using both stack and tab navigator.\n\n```js\nconst MainNavigation = StackNavigator({\n      otp: { screen: OTPlogin },\n      otpverify: { screen: OTPverification},\n      userVerified: {\n        screen: TabNavigator({\n          List: { screen: List },\n          Settings: { screen: Settings }\n        }),\n      },\n    });\n```\n\nIn this case stack navigator is used first and then tab navigator. I want to hide the headers from stack navigator. Which is not working properly when I use navigation options like:\n\n```js\nnavigationOptions: { header: { visible: false } }\n```\n\ni'm trying this code on first two components which are using in stacknavigator.\nif i use this line then getting some error.\n\nHow do I hide the header in stack navigator?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "headerShown\\s*:\\s*false", "flags": "" },
+          { "kind": "regex", "pattern": "headerMode\\s*:\\s*['\"]none['\"]", "flags": "" },
+          { "kind": "regex", "pattern": "header\\s*:\\s*null", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "screenOptions", "flags": "" },
+          { "kind": "regex", "pattern": "navigationOptions", "flags": "" },
+          { "kind": "regex", "pattern": "options\\s*=\\s*\\{\\{", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "Stack\\.Navigator", "flags": "" },
+          { "kind": "regex", "pattern": "StackNavigator", "flags": "" },
+          { "kind": "regex", "pattern": "createStackNavigator|createNativeStackNavigator", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "expo-react-native-expert",
+    "specialty_match": "React Navigation stack header configuration — Expo Router and React Navigation are core navigation patterns the agent is meant to handle. Operational fix touching screenOptions / navigationOptions API surface across React Navigation v3-v6.",
+    "votes": 364
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

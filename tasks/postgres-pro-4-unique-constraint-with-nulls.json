@@ -1,0 +1,40 @@
+{
+  "id": "postgres-pro-4-unique-constraint-with-nulls",
+  "category": "postgres-pro",
+  "source_url": "https://stackoverflow.com/questions/8289100/create-unique-constraint-with-null-columns",
+  "title": "Create unique constraint with null columns",
+  "prompt": "I have a table with this layout:\n\n```sql\nCREATE TABLE Favorites (\n  FavoriteId uuid NOT NULL PRIMARY KEY,\n  UserId uuid NOT NULL,\n  RecipeId uuid NOT NULL,\n  MenuId uuid\n);\n```\n\nI want to create a unique constraint similar to this:\n\n```sql\nALTER TABLE Favorites\nADD CONSTRAINT Favorites_UniqueFavorite UNIQUE(UserId, MenuId, RecipeId);\n```\n\nHowever, this will allow multiple rows with the same `(UserId, RecipeId)`, if `MenuId IS NULL`. I want to allow `NULL` in `MenuId` to store a favorite that has no associated menu, but I only want at most one of these rows per user/recipe pair.\n\nThe ideas I have so far are:\n\n1. Use some hard-coded UUID (such as all zeros) instead of null.\n   However, `MenuId` has a FK constraint on each user's menus, so I'd then have to create a special \"null\" menu for every user which is a hassle.\n\n2. Check for existence of a null entry using a trigger instead.\n   I think this is a hassle and I like avoiding triggers wherever possible. Plus, I don't trust them to guarantee my data is never in a bad state.\n\n3. Just forget about it and check for the previous existence of a null entry in the middle-ware or in a insert function, and don't have this constraint.\n\nI'm using Postgres 9.0. Is there any method I'm overlooking?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(partial\\s+(unique\\s+)?index|unique\\s+partial\\s+index)", "flags": "i" },
+          { "kind": "regex", "pattern": "CREATE\\s+UNIQUE\\s+INDEX[\\s\\S]*WHERE", "flags": "i" },
+          { "kind": "regex", "pattern": "NULLS\\s+NOT\\s+DISTINCT", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "WHERE\\s+\\w*menu_?id\\s+IS\\s+NOT\\s+NULL", "flags": "i" },
+          { "kind": "regex", "pattern": "WHERE\\s+\\w*menu_?id\\s+IS\\s+NULL", "flags": "i" },
+          { "kind": "regex", "pattern": "(two\\s+partial|two\\s+(unique\\s+)?indexes)", "flags": "i" },
+          { "kind": "regex", "pattern": "NULLS\\s+NOT\\s+DISTINCT", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "CREATE\\s+UNIQUE\\s+INDEX", "flags": "i" },
+          { "kind": "regex", "pattern": "ALTER\\s+TABLE.*ADD\\s+CONSTRAINT.*UNIQUE", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "postgres-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

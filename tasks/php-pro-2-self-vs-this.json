@@ -1,0 +1,40 @@
+{
+  "id": "php-pro-2-self-vs-this",
+  "category": "php-pro",
+  "source_url": "https://stackoverflow.com/questions/151969/when-should-i-use-self-over-this",
+  "title": "When should I use 'self' over '$this'?",
+  "prompt": "In PHP 5, what is the difference between using `self` and `$this`?\n\nWhen is each appropriate?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\$this\\s+(refers\\s+to|is)\\s+.{0,40}(current\\s+)?(object|instance)", "flags": "i" },
+          { "kind": "regex", "pattern": "(instance\\s+(method|member|context|reference))", "flags": "i" },
+          { "kind": "regex", "pattern": "(non[- ]?static\\s+(method|member|context))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "self::", "flags": "" },
+          { "kind": "regex", "pattern": "(self\\s+(refers\\s+to|is)\\s+.{0,40}(class|static))", "flags": "i" },
+          { "kind": "regex", "pattern": "(static\\s+(method|member|propert|context|constant))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(late\\s+static\\s+binding|static::)", "flags": "i" },
+          { "kind": "regex", "pattern": "(class\\s+(constant|where\\s+(it\\s+is|the\\s+method\\s+is)\\s+(defined|declared)))", "flags": "i" },
+          { "kind": "regex", "pattern": "(->|::)", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "php-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

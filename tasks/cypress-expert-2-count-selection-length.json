@@ -1,0 +1,41 @@
+{
+  "id": "cypress-expert-2-count-selection-length",
+  "category": "cypress-expert",
+  "source_url": "https://stackoverflow.com/questions/46850694/in-cypress-how-to-count-a-selection-of-items-and-get-the-length",
+  "title": "In Cypress how to count a selection of items and get the length?",
+  "prompt": "I'm starting to learn Cypress. I have a 4 row table (with a class of datatable). I can verify the number of rows this way:\n\n```js\ncy.get('.datatable').find('tr').each(function(row, i){\n        expect(i).to.be.lessThan(4)\n})\n```\n\nThis is fine, but it seems awkward, since I just want to count the length and don't really need to access the stuff in the rows, and I assume it's faster to do one thing than do 4 things.\n\nIf I log the selection (not sure what else to call it):\n\n```js\ncy.log(cy.get('.datatable').find('tr'))\n```\n\nit comes out as `[object Object]` and I'm not quite sure how to deconstruct that, which suggests to me that I'm thinking about this all wrong.\n\nIf I try:\n\n```js\nexpect(cy.get('.datatable').find('tr')).to.have.lengthOf(4)\n```\n\nI get `AssertionError: expected { Object (chainerId, firstCall) } to have a property 'length'`\n\nIf I try:\n\n```js\nexpect(Cypress.$('.datatable > tr')).to.have.lengthOf(4)\n```\n\nI get `AssertionError: expected { Object (length, prevObject, ...) } to have a length of 4 but got 0` so at least it has a length here?\n\nIf I log that method of selection I get `Object{4}`. I'm not sure where to go from here. It seems like this would be a very common thing to deal with.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "should\\(\\s*['\"]have\\.length['\"]\\s*,\\s*4\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "\\.should\\(['\"]have\\.length['\"]", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "cy\\.get\\(", "flags": "" },
+          { "kind": "regex", "pattern": "\\.find\\(", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(commands?\\s+(are|is)\\s+(not|asynchronous)|asynchronous|chainable|yield)", "flags": "i" },
+          { "kind": "regex", "pattern": "(don't|do\\s+not)\\s+return\\s+(values|subjects|their)", "flags": "i" },
+          { "kind": "regex", "pattern": "retry", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cypress-expert",
+    "specialty_match": "Cypress async chain pitfall — beginner tries to wrap cy.get() in expect() or sync log() and gets opaque chainer objects. Requires explaining that Cypress commands are not synchronous values and the idiomatic fix is the .should('have.length', N) assertion which leverages built-in retry.",
+    "votes": 220,
+    "accepted_answer_votes": 295
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

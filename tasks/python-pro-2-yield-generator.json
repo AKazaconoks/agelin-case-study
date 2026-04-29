@@ -1,0 +1,98 @@
+{
+  "id": "python-pro-2-yield-generator",
+  "category": "python-pro",
+  "source_url": "https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do-in-python",
+  "title": "What does the \"yield\" keyword do in Python?",
+  "prompt": "What does the \"yield\" keyword do in Python?\n\nWhat functionality does the `yield` keyword in Python provide?\n\nFor example, I'm trying to understand this code**1**:\n\n```\ndef _get_child_candidates(self, distance, min_dist, max_dist):\n    if self._leftchild and distance - max_dist < self._median:\n        yield self._leftchild\n    if self._rightchild and distance + max_dist >= self._median:\n        yield self._rightchild  \n```\n\nAnd this is the caller:\n\n```\nresult, candidates = [], [self]\nwhile candidates:\n    node = candidates.pop()\n    distance = node._get_dist(obj)\n    if distance <= max_dist and distance >= min_dist:\n        result.extend(node._values)\n    candidates.extend(node._get_child_candidates(distance, min_dist, max_dist))\nreturn result\n```\n\nWhat happens when the method `_get_child_candidates` is called?\nIs a list returned? A single element? Is it called again? When will subsequent calls stop?\n\n---\n\n1. This piece of code was written by Jochen Schulz (jrschulz), who made a great Python library for metric spaces. This is the link to the complete source: Module mspace.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "generator(\\s+function)?",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(lazy|laziness|lazily|on[-\\s]?demand|on\\s+the\\s+fly)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(one\\s+(value|item|element)\\s+at\\s+a\\s+time)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(does\\s+not|doesn'?t)\\s+(compute|build|materialize|store)\\s+(the\\s+)?(whole|entire|full)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(pause|suspend|freeze)s?\\s+(the\\s+)?(function|execution|state)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(resume|continue|pick(s|ed)?\\s+up)\\s+(where|from\\s+where)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(maintain|preserve|keep)s?\\s+(its\\s+|the\\s+)?state\\s+(between|across)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(iterator|iterable)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(StopIteration|stops?\\s+(when|once)\\s+.*(exhaust|finish|end|return)|exhausted)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(falls?\\s+off\\s+the\\s+end|hits?\\s+a?\\s*return|returns?\\s+from\\s+the\\s+function)",
+            "flags": "i"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "python-pro",
+    "specialty_match": "Generators and the yield keyword are listed verbatim in python-pro's 'Advanced Features' (decorators, metaclasses, descriptors, generators, context managers). Asker is debugging concrete generator code, an operational task.",
+    "votes": 13133
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

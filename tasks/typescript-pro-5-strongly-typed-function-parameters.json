@@ -1,0 +1,30 @@
+{
+  "id": "typescript-pro-5-strongly-typed-function-parameters",
+  "category": "typescript-pro",
+  "source_url": "https://stackoverflow.com/questions/14638990/are-strongly-typed-functions-as-parameters-possible-in-typescript",
+  "title": "Are strongly-typed functions as parameters possible in TypeScript?",
+  "prompt": "In TypeScript, I can declare a parameter of a function as a type Function. Is there a \"type-safe\" way of doing this that I am missing? For example, consider this:\n\n```\nclass Foo {\n    save(callback: Function) : void {\n        //Do the save\n        var result : number = 42; //We get a number from the save operation\n        //Can I at compile-time ensure the callback accepts a single parameter of type number somehow?\n        callback(result);\n    }\n}\n\nvar foo = new Foo();\nvar callback = (result: string) : void => {\n    alert(result);\n}\nfoo.save(callback);\n```\n\nThe save callback is not type safe, I am giving it a callback function where the function's parameter is a string but I am passing it a number, and compiles with no errors. Can I make the result parameter in save a type-safe function?\n\nTL;DR version: is there an equivalent of a .NET delegate in TypeScript?",
+  "metadata": { "agent": "typescript-pro" },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\(\\s*[a-z_][a-z0-9_]*\\s*:\\s*number\\s*\\)\\s*=>\\s*\\w+", "flags": "i" },
+          { "kind": "regex", "pattern": "callback\\s*:\\s*\\([^)]*:\\s*number\\s*\\)\\s*=>", "flags": "i" },
+          { "kind": "regex", "pattern": "(function\\s+type|function\\s+signature|call\\s+signature)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "type\\s+(alias|[A-Z]\\w*\\s*=\\s*\\()", "flags": "" },
+          { "kind": "regex", "pattern": "type\\s+\\w+\\s*=\\s*\\([^)]*\\)\\s*=>", "flags": "" },
+          { "kind": "regex", "pattern": "(arrow|fat[- ]arrow)\\s+(syntax|notation|=>)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

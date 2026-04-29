@@ -1,0 +1,33 @@
+{
+  "id": "cypress-expert-1-test-element-does-not-exist",
+  "category": "cypress-expert",
+  "source_url": "https://stackoverflow.com/questions/48915773/using-cypress-how-to-test-if-element-does-not-exist",
+  "title": "Using Cypress, how to test if element does not exist?",
+  "prompt": "I want to be able to click on a check box and test that an element is no longer in the DOM in Cypress. Can someone suggest how you do it?\n\n```js\n// This is the Test when the checkbox is clicked and the element is there\n\ncy.get('[type=\"checkbox\"]').click();\ncy.get('.check-box-sub-text').contains('Some text in this div.')\n```\n\nI want to do the opposite of the test above.\n\nSo when I click it again the `div` with the class `check-box-sub-text` should not be in the DOM.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "should\\s*\\(\\s*['\"]not\\.exist['\"]\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "\\.should\\(['\"]not\\.exist['\"]", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "cy\\.get\\(", "flags": "" },
+          { "kind": "regex", "pattern": "cy\\.contains\\(", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cypress-expert",
+    "specialty_match": "Core Cypress assertion question — testing element absence in the DOM. Requires knowing the .should('not.exist') chainable assertion, which leverages Cypress's automatic retry-ability and is the canonical way to assert absence (vs. checking length or using jQuery).",
+    "votes": 416,
+    "accepted_answer_votes": 558
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

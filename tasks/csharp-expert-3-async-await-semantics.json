@@ -1,0 +1,41 @@
+{
+  "id": "so-14455293-async-await-semantics",
+  "category": "csharp-expert",
+  "source_url": "https://stackoverflow.com/questions/14455293/how-and-when-to-use-async-and-await",
+  "title": "How and when to use 'async' and 'await'",
+  "prompt": "From my understanding one of the main things that [`async` and `await`](https://learn.microsoft.com/en-us/dotnet/csharp/async) do is to make code easy to write and read - but is using them equal to spawning background threads to perform long duration logic?\n\nI'm currently trying out the most basic example. I've added some comments inline. Can you clarify it for me?\n\n```csharp\n// I don't understand why this method must be marked as `async`.\nprivate async void button1_Click(object sender, EventArgs e)\n{\n    Task<int> access = DoSomethingAsync();\n    // task independent stuff here\n\n    // this line is reached after the 5 seconds sleep from \n    // DoSomethingAsync() method. Shouldn't it be reached immediately? \n    int a = 1; \n\n    // from my understanding the waiting should be done here.\n    int x = await access; \n}\n\nasync Task<int> DoSomethingAsync()\n{\n    // is this executed on a background thread?\n    System.Threading.Thread.Sleep(5000);\n    return 1;\n}\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(not|no|doesn't|does\\s+not)\\s+(create|spawn|start|use)[^\\.]{0,80}(thread|background\\s+thread)", "flags": "i" },
+          { "kind": "regex", "pattern": "(no|not\\s+a)\\s+(new\\s+)?thread", "flags": "i" },
+          { "kind": "regex", "pattern": "(Thread\\.Sleep|blocks?\\s+the\\s+(current\\s+|calling\\s+)?thread)", "flags": "i" },
+          { "kind": "regex", "pattern": "(Task\\.Delay|use\\s+Task\\.Delay)", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(I/?O\\s*-?\\s*bound|CPU\\s*-?\\s*bound)", "flags": "i" },
+          { "kind": "regex", "pattern": "(state\\s+machine|continuation)", "flags": "i" },
+          { "kind": "regex", "pattern": "(suspend|pause|yield(s)?\\s+(control|back))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "await[^\\.]{0,40}(Task|task)", "flags": "" },
+          { "kind": "regex", "pattern": "(can\\s+only\\s+use|requires?|must)[^\\.]{0,40}await[^\\.]{0,40}async", "flags": "i" },
+          { "kind": "regex", "pattern": "async\\s+(method|function)[^\\.]{0,80}await", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "csharp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

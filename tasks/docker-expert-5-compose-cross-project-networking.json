@@ -1,0 +1,37 @@
+{
+  "id": "so-38088279-compose-cross-project-networking",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/38088279/communication-between-multiple-docker-compose-projects",
+  "title": "Communication between multiple docker-compose projects",
+  "prompt": "I have two separate `docker-compose.yml` files in two different folders:\n\n- `~/front/docker-compose.yml`\n- `~/api/docker-compose.yml`\n\nHow can I make sure that a container in `front` can send requests to a container in `api`?\n\nI know that `--default-gateway` option can be set using `docker run` for an individual container, so that a specific IP address can be assigned to this container, but it seems that this option is not available when using `docker-compose`.\n\nCurrently I end up doing a `docker inspect my_api_container_id` and look at the gateway in the output. It works but the problem is that this IP is randomly attributed, so I can't rely on it.\n\nAnother form of this question might thus be:\n\n- Can I attribute a fixed IP address to a particular container using docker-compose?\n\nBut in the end what I'm looking after is:\n\n- How can two different docker-compose projects communicate with each other?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "external:\\s*true", "flags": "i" },
+          { "kind": "regex", "pattern": "(shared|external|common)\\s+(docker\\s+)?network", "flags": "i" },
+          { "kind": "regex", "pattern": "docker\\s+network\\s+create", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "networks:", "flags": "" },
+          { "kind": "regex", "pattern": "(same|on\\s+the\\s+same)\\s+network", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "service\\s+name", "flags": "i" },
+          { "kind": "regex", "pattern": "(DNS|hostname|resolve)", "flags": "i" },
+          { "kind": "regex", "pattern": "project\\s+(name|prefix)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": { "agent": "docker-expert" },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,14 @@
+node_modules/
+*.log
+
+# tsx cache
+.tsx-cache/
+
+# Per-cell bench logs (verbose, regenerable)
+results/*-bench.log
+results/judge*.log
+
+# Editor noise
+.idea/
+.vscode/
+.DS_Store

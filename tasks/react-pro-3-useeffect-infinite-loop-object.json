@@ -1,0 +1,117 @@
+{
+  "id": "react-pro-3-useeffect-infinite-loop-object",
+  "category": "react-pro",
+  "source_url": "https://stackoverflow.com/questions/53070970/infinite-loop-in-useeffect",
+  "prompt": "Infinite loop in useEffect\n\nI've been playing around with the new hook system in React 16.7-alpha and get stuck in an infinite loop in useEffect when the state I'm handling is an object or array.\n\nFirst, I use useState and initiate it with an empty object like this:\n\n```\nconst [obj, setObj] = useState({});\n```\n\nThen, in useEffect, I use setObj to set it to an empty object again. As a second argument I'm passing [obj], hoping that it wont update if the **content** of the object hasn't changed. But it keeps updating. I guess because no matter the content, these are always different objects making React thinking it keep changing?\n\n```\nuseEffect(() => {\n  setIngredients({});\n}, [ingredients]);\n```\n\nThe same is true with arrays, but as a primitive it wont get stuck in a loop, as expected.\n\nUsing these new hooks, how should I handle objects and array when checking weather the content has changed or not?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(reference|referential)\\s+(equality|identity|comparison)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(by\\s+reference|new\\s+(object|array|reference)\\s+(each|every|on\\s+each))",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "Object\\.is",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "different\\s+reference",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "shallow\\s+(equal|comparison)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "useMemo",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "useCallback",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "useRef",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "JSON\\.stringify",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(deep|primitive)\\s+(compare|equality|value)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "track\\s+(individual|primitive|specific)\\s+(field|property|values)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "useEffect",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "depend(ency|encies|s)\\s+array",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "\\[\\s*ingredients?\\s*\\]",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(second|deps)\\s+argument",
+            "flags": "i"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "react-pro",
+    "specialty_match": "Pure React Hooks: useEffect dependency array semantics with object/array references. Requires understanding of referential equality in React's deps comparison and memoization strategies (useMemo, useCallback, JSON.stringify, tracking primitive sub-fields).",
+    "votes": 206
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

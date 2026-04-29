@@ -1,0 +1,35 @@
+{
+  "id": "so-31354559-require-vs-esm",
+  "category": "node-specialist",
+  "source_url": "https://stackoverflow.com/questions/31354559/using-node-js-require-vs-es6-import-export",
+  "title": "Using Node.js require vs. ES6 import/export",
+  "prompt": "In a project I am collaborating on, we have two choices on which module system we can use:\n\n1. Importing modules using `require`, and exporting using `module.exports` and `exports.foo`.\n2. Importing modules using ES6 `import`, and exporting using ES6 `export`\n\nAre there any performance benefits to using one over the other? Is there anything else that we should know if we were to use ES6 modules over Node.js ones?",
+  "metadata": {
+    "agent": "node-specialist",
+    "score": 1331,
+    "accepted_answer_id": 31367852
+  },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\"type\"\\s*:\\s*\"module\"", "flags": "" },
+          { "kind": "regex", "pattern": "\\.mjs\\b", "flags": "" },
+          { "kind": "regex", "pattern": "(ES\\s*modules?|ESM)\\s+.*(supported|enabled|stable)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(CommonJS|CJS).*?(ES6?|ESM|ES\\s*modules?)|(?:ES6?|ESM|ES\\s*modules?).*?(CommonJS|CJS)", "flags": "i" },
+          { "kind": "regex", "pattern": "interop(erability)?", "flags": "i" },
+          { "kind": "regex", "pattern": "(dynamic\\s+import|import\\s*\\(\\s*\\))", "flags": "i" },
+          { "kind": "regex", "pattern": "require.*module\\.exports|module\\.exports.*require", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

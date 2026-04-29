@@ -1,0 +1,45 @@
+{
+  "id": "so-38008334-rxjs-unsubscribe-subscription",
+  "category": "case-study",
+  "metadata": {
+    "agent": "angular-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/38008334/angular-rxjs-when-should-i-unsubscribe-from-subscription",
+  "title": "Angular/RxJS When should I unsubscribe from `Subscription`",
+  "prompt": "When should I store the `Subscription` instances and invoke `unsubscribe()` during the `ngOnDestroy` life cycle and when can I simply ignore them?\n\nSaving all subscriptions introduces a lot of mess into component code.\n\n[HTTP Client Guide](https://angular.io/docs/ts/latest/guide/server-communication.html) ignore subscriptions like this:\n\n```js\ngetHeroes() {\n  this.heroService.getHeroes()\n                  .subscribe(\n                     heroes => this.heroes = heroes,\n                     error =>  this.errorMessage = <any>error);\n}\n```\n\nIn the same time [Route & Navigation Guide](https://angular.io/docs/ts/latest/guide/router.html) says that:\n\n> Eventually, we'll navigate somewhere else. The router will remove this component from the DOM and destroy it. We need to clean up after ourselves before that happens. Specifically, we must unsubscribe before Angular destroys the component. Failure to do so could create a memory leak.\n>\n> We unsubscribe from our `Observable` in the `ngOnDestroy` method.\n\n```js\nprivate sub: any;\n\nngOnInit() {\n  this.sub = this.route.params.subscribe(params => {\n     let id = +params['id']; // (+) converts string 'id' to a number\n     this.service.getHero(id).then(hero => this.hero = hero);\n   });\n}\n\nngOnDestroy() {\n  this.sub.unsubscribe();\n}\n```\n\nWhich subscriptions actually leak, which ones complete on their own, and what is the idiomatic Angular pattern to manage this without polluting every component?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(HttpClient|http(\\.client)?|http\\s+(call|request)s?)\\s+(observables?\\s+)?(complete|finite|auto-?complete|terminat)", "flags": "i" },
+          { "kind": "regex", "pattern": "(complete|finite)s?\\s+(automatically|on\\s+(its\\s+)?own|after\\s+(the\\s+)?(response|emission))", "flags": "i" },
+          { "kind": "regex", "pattern": "(don'?t|do\\s+not|no\\s+need\\s+to)\\s+(need\\s+to\\s+)?unsubscribe.*(http|finite|complete)", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(route\\.params|router\\s+events|ActivatedRoute|infinite|long-?lived|never\\s+complete)", "flags": "i" },
+          { "kind": "regex", "pattern": "(must|should|need\\s+to)\\s+unsubscribe.*(route|params|router|infinite|never\\s+complete)", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "async\\s+pipe", "flags": "i" },
+          { "kind": "regex", "pattern": "takeUntil(Destroyed)?", "flags": "" },
+          { "kind": "regex", "pattern": "ngOnDestroy", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(memory\\s+leak|leak)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

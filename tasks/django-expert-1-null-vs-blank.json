@@ -1,0 +1,42 @@
+{
+  "id": "django-expert-1-null-vs-blank",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/8609192/what-is-the-difference-between-null-true-and-blank-true-in-django",
+  "title": "What is the difference between null=True and blank=True in Django?",
+  "prompt": "When we add a model field in Django we generally write:\n\n```python\nmodels.CharField(max_length=100, null=True, blank=True)\n```\n\nThe same is done with `ForeignKey`, `DecimalField` etc. What is the basic difference between:\n\n1. `null=True` only\n2. `blank=True` only\n3. `null=True` and `blank=True`\n\nin respect to different (`CharField`, `ForeignKey`, `ManyToManyField`, `DateTimeField`) fields? What are the advantages/disadvantages of using option 1, 2, or 3?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "null\\s*=\\s*True\\b.*\\bdatabase\\b", "flags": "is" },
+          { "kind": "regex", "pattern": "(database|db)[-\\s]?(level|column|schema)", "flags": "i" },
+          { "kind": "regex", "pattern": "NULL\\s+(in\\s+the\\s+)?(database|column|table)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "blank\\s*=\\s*True\\b.*\\b(form|validation|validator)", "flags": "is" },
+          { "kind": "regex", "pattern": "(form|validation)[-\\s]?(level|related)", "flags": "i" },
+          { "kind": "regex", "pattern": "(empty|blank)\\s+(value|string|input)\\s+(in|on|from)\\s+(form|admin)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(avoid|don't|do\\s+not|never)\\s+(use|set)\\s+null\\s*=\\s*True\\s+(on|for|with)\\s+(CharField|TextField|string)", "flags": "i" },
+          { "kind": "regex", "pattern": "(CharField|TextField).*(empty\\s+string|two\\s+possible\\s+values)", "flags": "is" },
+          { "kind": "regex", "pattern": "two\\s+(different\\s+)?(possible\\s+)?values\\s+for\\s+(no|empty)\\s+data", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "django-expert",
+    "specialty_match": "Django models field options — null (database NULL) vs blank (form/validation level). Core Django ORM/forms knowledge with the well-known CharField/TextField convention to avoid null=True. Operationally relevant when designing schemas.",
+    "votes": 1429
+  }
+}

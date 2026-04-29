@@ -1,0 +1,82 @@
+{
+  "id": "react-pro-1-useeffect-skip-initial-render",
+  "category": "react-pro",
+  "source_url": "https://stackoverflow.com/questions/53253940/make-react-useeffect-hook-not-run-on-initial-render",
+  "prompt": "Make React useEffect hook not run on initial render\n\nAccording to the docs:\n\n> `componentDidUpdate()` is invoked immediately after updating occurs. This method is not called for the initial render.\n\nWe can use the new `useEffect()` hook to simulate `componentDidUpdate()`, but it seems like `useEffect()` is being ran after every render, even the first time. How do I get it to not run on initial render?\n\nAs you can see in the example below, `componentDidUpdateFunction` is printed during the initial render but `componentDidUpdateClass` was not printed during the initial render.\n\n```js\nfunction ComponentDidUpdateFunction() {\n  const [count, setCount] = React.useState(0);\n  React.useEffect(() => {\n    console.log(\"componentDidUpdateFunction\");\n  });\n\n  return (\n    <div>\n      <p>componentDidUpdateFunction: {count} times</p>\n      <button\n        onClick={() => {\n          setCount(count + 1);\n        }}\n      >\n        Click Me\n      </button>\n    </div>\n  );\n}\n\nclass ComponentDidUpdateClass extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = {\n      count: 0,\n    };\n  }\n\n  componentDidUpdate() {\n    console.log(\"componentDidUpdateClass\");\n  }\n\n  render() {\n    return (\n      <div>\n        <p>componentDidUpdateClass: {this.state.count} times</p>\n        <button\n          onClick={() => {\n            this.setState({ count: this.state.count + 1 });\n          }}\n        >\n          Click Me\n        </button>\n      </div>\n    );\n  }\n}\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "useRef",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "useRef\\s*\\(",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "(first|initial)\\s*render",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(mounted|didMount|hasMounted|isMounted|firstRender|isFirstRender)",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "\\.current\\s*=",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "if\\s*\\(\\s*!?\\s*\\w+\\.current",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "ref\\.current",
+            "flags": "i"
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "useEffect",
+            "flags": "i"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "react-pro",
+    "specialty_match": "Pure React Hooks question — useEffect lifecycle behavior, simulating componentDidUpdate. Requires knowledge of useRef pattern for tracking mount state across renders without triggering re-render.",
+    "votes": 373
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

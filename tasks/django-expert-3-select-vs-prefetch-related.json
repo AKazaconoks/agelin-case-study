@@ -1,0 +1,41 @@
+{
+  "id": "django-expert-3-select-vs-prefetch-related",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/31237042/whats-the-difference-between-select-related-and-prefetch-related-in-django-orm",
+  "title": "What's the difference between select_related and prefetch_related in Django ORM?",
+  "prompt": "In Django doc:\n\n> [`select_related()`](https://docs.djangoproject.com/en/stable/ref/models/querysets/#select-related) \"follows\" foreign-key relationships, selecting additional related-object data when it executes its query.\n>\n> [`prefetch_related()`](https://docs.djangoproject.com/en/stable/ref/models/querysets/#prefetch-related) does a separate lookup for each relationship, and does the \"joining\" in Python.\n\nWhat does it mean by \"doing the joining in python\"? Can someone illustrate with an example?\n\nMy understanding is that for foreign key relationship, use `select_related`; and for M2M relationship, use `prefetch_related`. Is this correct?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "select_related.*\\b(JOIN|SQL\\s+JOIN|single\\s+(SQL\\s+)?query)", "flags": "is" },
+          { "kind": "regex", "pattern": "select_related.*\\b(ForeignKey|OneToOne)", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "prefetch_related.*\\b(separate|two|multiple)\\s+(query|queries|lookup)", "flags": "is" },
+          { "kind": "regex", "pattern": "prefetch_related.*\\b(ManyToMany|M2M|many[-\\s]?to[-\\s]?many|reverse)", "flags": "is" },
+          { "kind": "regex", "pattern": "(joining|join)\\s+(in|done\\s+in|happens\\s+in)\\s+Python", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(N\\+1|N\\s*\\+\\s*1)", "flags": "" },
+          { "kind": "regex", "pattern": "(reduce|reduces|fewer|minimi[sz]e)\\s+(the\\s+)?(number\\s+of\\s+)?(queries|database\\s+hits|db\\s+queries)", "flags": "i" },
+          { "kind": "regex", "pattern": "\\.select_related\\s*\\(|\\.prefetch_related\\s*\\(", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "django-expert",
+    "specialty_match": "Django ORM query optimization — the canonical N+1 problem solution. select_related uses SQL JOIN for FK/OneToOne, prefetch_related issues a second query and joins in Python for M2M/reverse FK. Operational, Django-specific.",
+    "votes": 581
+  }
+}

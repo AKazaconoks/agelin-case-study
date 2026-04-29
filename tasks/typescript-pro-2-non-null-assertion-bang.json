@@ -1,0 +1,30 @@
+{
+  "id": "typescript-pro-2-non-null-assertion-bang",
+  "category": "typescript-pro",
+  "source_url": "https://stackoverflow.com/questions/42273853/in-typescript-what-is-the-exclamation-mark-bang-operator-when-dereferenci",
+  "title": "In TypeScript, what is the ! (exclamation mark / bang) operator when dereferencing a member?",
+  "prompt": "When looking at the source code for a tslint rule, I came across the following statement:\n\n```\nif (node.parent!.kind === ts.SyntaxKind.ObjectLiteralExpression) {\n    return;\n}\n```\n\nNotice the `!` operator after `node.parent`. Interesting!\n\nI first tried compiling the file locally with my currently installed version of TS (1.5.3). The resulting error pointed to the exact location of the bang:\n\n```\n$ tsc --noImplicitAny memberAccessRule.ts \nnoPublicModifierRule.ts(57,24): error TS1005: ')' expected.\n```\n\nNext, I upgraded to the latest TS (2.1.6), which compiled it without issue. So it seems to be a feature of TS 2.x. **But**, the transpilation ignored the bang completely, resulting in the following JS:\n\n```\nif (node.parent.kind === ts.SyntaxKind.ObjectLiteralExpression) {\n    return;\n}\n```\n\nMy Google fu has thus far failed me.\n\n***What is TS's exclamation mark operator, and how does it work?***",
+  "metadata": { "agent": "typescript-pro" },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "non-?null\\s+assertion\\s+operator", "flags": "i" },
+          { "kind": "regex", "pattern": "assert(s|ing|ion)?\\s+(that\\s+)?(its\\s+|the\\s+)?(operand|expression|value)\\s+(is|cannot\\s+be)\\s+(non-?null|not\\s+null)", "flags": "i" },
+          { "kind": "regex", "pattern": "excludes?\\s+null\\s+and\\s+undefined", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(removed|stripped|erased|no\\s+(effect|equivalent))\\s+(in\\s+)?(the\\s+)?(emitted|generated|output|compiled|runtime)?\\s*(java)?script", "flags": "i" },
+          { "kind": "regex", "pattern": "(compile-?time|type[- ]checker|type\\s+system)\\s+only", "flags": "i" },
+          { "kind": "regex", "pattern": "no\\s+runtime\\s+(check|effect|impact)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

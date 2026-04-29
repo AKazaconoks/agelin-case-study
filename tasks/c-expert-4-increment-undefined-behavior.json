@@ -1,0 +1,38 @@
+{
+  "id": "c-expert-4-increment-undefined-behavior",
+  "category": "c-expert",
+  "source_url": "https://stackoverflow.com/questions/949433/why-are-these-constructs-using-pre-and-post-increment-undefined-behavior",
+  "title": "Why are these constructs using pre and post-increment undefined behavior?",
+  "prompt": "```c\n#include <stdio.h>\n\nint main(void)\n{\n   int i = 0;\n   i = i++ + ++i;\n   printf(\"%d\\n\", i); // 3\n\n   i = 1;\n   i = (i++);\n   printf(\"%d\\n\", i); // 2 Should be 1, no ?\n\n   volatile int u = 0;\n   u = u++ + ++u;\n   printf(\"%d\\n\", u); // 1\n\n   u = 1;\n   u = (u++);\n   printf(\"%d\\n\", u); // 2 Should also be one, no ?\n\n   register int v = 0;\n   v = v++ + ++v;\n   printf(\"%d\\n\", v); // 3 (Should be the same as u ?)\n\n   int w = 0;\n   printf(\"%d %d\\n\", ++w, w); // shouldn't this print 1 1\n\n   int x[2] = { 5, 8 }, y = 0;\n   x[y] = y ++;\n   printf(\"%d %d\\n\", x[0], x[1]); // shouldn't this print 0 8? or 5 0?\n}\n```\n\nWhy do these expressions produce these results? Explain the underlying C language rule that makes them undefined behavior.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "undefined\\s+behavi(o)?(u)?r", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bUB\\b", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "sequence\\s+point", "flags": "i" },
+          { "kind": "regex", "pattern": "(unsequenced|sequenced[- ]before|indeterminately\\s+sequenced)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(modif(y|ied|ying|ication)|written|writes?|updated)\\s+(more\\s+than\\s+once|twice|multiple\\s+times)", "flags": "i" },
+          { "kind": "regex", "pattern": "(side[- ]effect(s)?)\\s+(on|to|of|are|is)", "flags": "i" },
+          { "kind": "regex", "pattern": "(between|without)\\s+(two\\s+)?sequence\\s+points", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "c-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

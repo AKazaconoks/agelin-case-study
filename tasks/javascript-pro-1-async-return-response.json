@@ -1,0 +1,41 @@
+{
+  "id": "javascript-pro-1-async-return-response",
+  "category": "javascript-pro",
+  "source_url": "https://stackoverflow.com/questions/14220321/how-do-i-return-the-response-from-an-asynchronous-call",
+  "title": "How do I return the response from an asynchronous call?",
+  "prompt": "How do I return the response/result from a function `foo` that makes an asynchronous request?\n\nI am trying to return the value from the callback, as well as assigning the result to a local variable inside the function and returning that one, but none of those ways actually return the response — they all return `undefined` or whatever the initial value of the variable `result` is.\n\n**Example of an asynchronous function that accepts a callback** (using jQuery's `ajax` function):\n\n```javascript\nfunction foo() {\n    var result;\n\n    $.ajax({\n        url: '...',\n        success: function(response) {\n            result = response;\n            // return response; // <- I tried that one as well\n        }\n    });\n\n    return result; // It always returns `undefined`\n}\n```\n\n**Example using Node.js:**\n\n```javascript\nfunction foo() {\n    var result;\n\n    fs.readFile(\"path/to/file\", function(err, data) {\n        result = data;\n        // return data; // <- I tried that one as well\n    });\n\n    return result; // It always returns `undefined`\n}\n```\n\n**Example using the `then` block of a promise:**\n\n```javascript\nfunction foo() {\n    var result;\n\n    fetch(url).then(function(response) {\n        result = response;\n        // return response; // <- I tried that one as well\n    });\n\n    return result; // It always returns `undefined`\n}\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(asynchronous|async)\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bevent\\s*loop\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "(executes?|runs?|returns?)\\s+(immediately|before|synchronously)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bcallback(s)?\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bpromise(s)?\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "\\basync\\s*\\/?\\s*await\\b", "flags": "i" },
+          { "kind": "regex", "pattern": "\\.then\\s*\\(", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\bawait\\b", "flags": "" },
+          { "kind": "regex", "pattern": "async\\s+function", "flags": "i" },
+          { "kind": "regex", "pattern": "return\\s+(new\\s+)?Promise", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "javascript-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

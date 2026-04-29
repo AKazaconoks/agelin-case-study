@@ -1,0 +1,35 @@
+{
+  "id": "expo-react-native-expert-3-clean-cache-expo",
+  "category": "expo-react-native-expert",
+  "source_url": "https://stackoverflow.com/questions/51998636/how-can-i-clean-reset-cache-of-react-native-using-expo-not-sure-if-it-is-cach",
+  "title": "How can I clean (reset cache) of React Native using Expo. Not sure if it is cache issue",
+  "prompt": "How can I clean (reset cache) of React Native using Expo. Not sure if it is cache issue\n\nI am building a simple React Native app with create-react-native-app using only react-navigation and base-64(base 64 encode/decode) as dependencies. Over time starting the app became slower and now sometimes it is getting stuck(waiting for about 30min) on \"Starting packager...\" after running NPM start.\n\nI've tried starting it with `npm start -- --reset-cache` but nothing changed\n\nOnce it is up and running I don't get any error or warning in DevTools or terminal. Also there are no issues with the performance of the app\n\nWhat can I do to make NPM start smooth and quickly as before? Are there any general steps I can take to troubleshoot this issue?\n\nHere is my package.json\n\n```json\n{\n  \"name\": \"test\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"devDependencies\": {\n    \"jest-expo\": \"~27.0.0\",\n    \"react-devtools\": \"^3.2.3\",\n    \"react-native-scripts\": \"1.14.0\",\n    \"react-test-renderer\": \"16.3.1\"\n  },\n  \"main\": \"./node_modules/react-native-scripts/build/bin/crna-entry.js\",\n  \"scripts\": {\n    \"start\": \"react-native-scripts start\",\n    \"eject\": \"react-native-scripts eject\",\n    \"android\": \"react-native-scripts android\",\n    \"ios\": \"react-native-scripts ios\",\n    \"test\": \"jest\"\n  },\n  \"jest\": {\n    \"preset\": \"jest-expo\"\n  },\n  \"dependencies\": {\n    \"base-64\": \"^0.1.0\",\n    \"expo\": \"^27.0.1\",\n    \"react\": \"16.3.1\",\n    \"react-native\": \"~0.55.2\",\n    \"react-navigation\": \"^2.11.2\"\n  }\n}\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "expo\\s+start\\s+(--clear|-c)", "flags": "" },
+          { "kind": "regex", "pattern": "expo\\s+r\\s+-c", "flags": "" },
+          { "kind": "regex", "pattern": "npx\\s+expo\\s+start\\s+(--clear|-c)", "flags": "" },
+          { "kind": "regex", "pattern": "exp\\s+r\\s+-c", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(clear|reset|clean)\\s+(the\\s+)?(metro\\s+)?(packager\\s+)?cache", "flags": "i" },
+          { "kind": "regex", "pattern": "cache\\s+(clean|clear|reset)", "flags": "i" },
+          { "kind": "regex", "pattern": "--reset-cache", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "expo-react-native-expert",
+    "specialty_match": "Expo CLI / Metro bundler cache reset — operational dev-loop issue specific to Expo workflow. Tests knowledge of expo start --clear (modern) vs legacy exp r -c, and Metro packager cache invalidation.",
+    "votes": 151
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

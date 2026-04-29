@@ -1,0 +1,42 @@
+{
+  "id": "elasticsearch-expert-4-must-vs-should-bool-query",
+  "category": "elasticsearch-expert",
+  "source_url": "https://stackoverflow.com/questions/28768277/what-is-the-difference-between-must-and-should-in-an-elasticsearch-bool-query",
+  "title": "What is the difference between MUST and SHOULD in an Elasticsearch bool query?",
+  "prompt": "What is the difference between `must` and `should` in a bool query in Elasticsearch?\n\nIf I **ONLY** want results that contain my terms, should I then use `must` ?\n\nFor example, I have a query that should only contain certain values, and should also have no results that has a date/timestamp lower than today's `(time/date - NOW)`. Also, can I use multiple filters inside a `must` query like the following code?\n\n```\n\"filtered\": {\n\"filter\": {\n\"bool\" : {\n        \"must\" : {\n            \"term\" : { \"type\" : 1 }\n            \"term\" : { \"totals\" : 14 }\n            \"term\" : { \"groupId\" : 3 }\n            \"range\" : {\n                \"expires\" : {\n                    \"gte\": \"now\"\n                }\n            }\n        },\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "must.*(AND|required|all\\s+match)", "flags": "is" },
+          { "kind": "regex", "pattern": "must.*every\\s+(clause|condition)", "flags": "is" },
+          { "kind": "regex", "pattern": "must.*equivalent.*AND", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "should.*(OR|optional|score)", "flags": "is" },
+          { "kind": "regex", "pattern": "should.*(boost|relevance)", "flags": "is" },
+          { "kind": "regex", "pattern": "should.*equivalent.*OR", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "minimum_should_match", "flags": "" },
+          { "kind": "regex", "pattern": "must", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "elasticsearch-expert",
+    "specialty_match": "Foundational bool query semantics — must vs should. Requires explaining that `must` clauses are required (AND-like, contribute to score) while `should` clauses are optional (OR-like, contribute to score with `minimum_should_match` controlling required count). Also touches on `must` array syntax (the asker's code is malformed) and `filter` vs `must` distinction. Core ES Query DSL knowledge.",
+    "votes": 315,
+    "accepted_answer_votes": 485
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

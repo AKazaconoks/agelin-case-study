@@ -1,0 +1,41 @@
+{
+  "id": "django-expert-5-drf-different-serializers",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/22616973/django-rest-framework-use-different-serializers-in-the-same-modelviewset",
+  "title": "Django rest framework, use different serializers in the same ModelViewSet",
+  "prompt": "I would like to provide two different serializers and yet be able to benefit from all the facilities of `ModelViewSet`:\n\n- When viewing a list of objects, I would like each object to have an url which redirects to its details and every other relation appear using `__unicode __` of the target model;\n\nexample:\n\n```json\n{\n  \"url\": \"http://127.0.0.1:8000/database/gruppi/2/\",\n  \"nome\": \"universitari\",\n  \"descrizione\": \"unitn!\",\n  \"creatore\": \"emilio\",\n  \"accesso\": \"CHI\",\n  \"membri\": [\n    \"emilio\",\n    \"michele\",\n    \"luisa\",\n    \"ivan\",\n    \"saverio\"\n  ]\n}\n```\n\n- When viewing the details of an object, I would like to use the default `HyperlinkedModelSerializer`\n\nexample:\n\n```json\n{\n  \"url\": \"http://127.0.0.1:8000/database/gruppi/2/\",\n  \"nome\": \"universitari\",\n  \"descrizione\": \"unitn!\",\n  \"creatore\": \"http://127.0.0.1:8000/database/utenti/3/\",\n  \"accesso\": \"CHI\",\n  \"membri\": [\n    \"http://127.0.0.1:8000/database/utenti/3/\",\n    \"http://127.0.0.1:8000/database/utenti/4/\",\n    \"http://127.0.0.1:8000/database/utenti/5/\",\n    \"http://127.0.0.1:8000/database/utenti/6/\",\n    \"http://127.0.0.1:8000/database/utenti/7/\"\n  ]\n}\n```\n\nI managed to make all this work as I wish in the following way:\n\n**serializers.py**\n\n```python\n# serializer to use when showing a list\nclass ListaGruppi(serializers.HyperlinkedModelSerializer):\n    membri = serializers.RelatedField(many = True)\n    creatore = serializers.RelatedField(many = False)\n\n    class Meta:\n        model = models.Gruppi\n\n# serializer to use when showing the details\nclass DettaglioGruppi(serializers.HyperlinkedModelSerializer):\n    class Meta:\n        model = models.Gruppi\n```\n\n**views.py**\n\n```python\nclass DualSerializerViewSet(viewsets.ModelViewSet):\n    \"\"\"\n    ViewSet providing different serializers for list and detail views.\n\n    Use list_serializer and detail_serializer to provide them\n    \"\"\"\n    def list(self, *args, **kwargs):\n        self.serializer_class = self.list_serializer\n        return viewsets.ModelViewSet.list(self, *args, **kwargs)\n\n    def retrieve(self, *args, **kwargs):\n        self.serializer_class = self.detail_serializer\n        return viewsets.ModelViewSet.retrieve(self, *args, **kwargs)\n\nclass GruppiViewSet(DualSerializerViewSet):\n    model = models.Gruppi\n    list_serializer = serializers.ListaGruppi\n    detail_serializer = serializers.DettaglioGruppi\n\n    # etc.\n```\n\nBasically I detect when the user is requesting a list view or a detailed view and change `serializer_class` to suit my needs. I am not really satisfied with this code though, it looks like a dirty hack and, most importantly, *what if two users request a list and a detail at the same moment?*\n\nIs there a better way to achieve this using `ModelViewSets` or do I have to fall back using `GenericAPIView`?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "def\\s+get_serializer_class\\s*\\(", "flags": "" },
+          { "kind": "regex", "pattern": "\\bget_serializer_class\\b", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "self\\.action", "flags": "" },
+          { "kind": "regex", "pattern": "(action|self\\.action)\\s*==\\s*['\"](list|retrieve|create|update)['\"]", "flags": "i" },
+          { "kind": "regex", "pattern": "\\bif\\b.*\\b(self\\.action|action)\\b", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "return\\s+\\w+Serializer", "flags": "" },
+          { "kind": "regex", "pattern": "(override|overriding|overridden)", "flags": "i" },
+          { "kind": "regex", "pattern": "(thread[-\\s]?safe|per[-\\s]?request|race\\s+condition)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "django-expert",
+    "specialty_match": "Django REST Framework — overriding get_serializer_class() on ModelViewSet to switch serializers per action (list vs retrieve). Idiomatic DRF pattern; replaces the asker's mutating-class-attribute hack with a thread-safe approach. Pure DRF knowledge.",
+    "votes": 322
+  }
+}

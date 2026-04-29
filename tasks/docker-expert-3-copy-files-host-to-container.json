@@ -1,0 +1,29 @@
+{
+  "id": "so-22907231-copy-files-host-to-container",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/22907231/how-can-i-copy-files-from-a-host-to-a-docker-container",
+  "title": "How can I copy files from a host to a Docker container?",
+  "prompt": "I am trying to build a backup-and-restore solution for the Docker containers that we work with.\n\nI have a Docker base image that I have created, `ubuntu:base`, and do not want have to rebuild it each time with a Docker file to add files to it.\n\nI want to create a script that runs from the host machine and creates a new container using the `ubuntu:base` Docker image and then copies files into that container.\n\nHow can I copy files from the host to the container?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "docker\\s+cp\\s+[^\\s]+\\s+[^\\s]*[a-zA-Z0-9_-]+:[^\\s]+", "flags": "" },
+          { "kind": "regex", "pattern": "docker\\s+cp\\s+[A-Za-z0-9_./-]+\\s+container", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "container[_\\s-]?id", "flags": "i" },
+          { "kind": "regex", "pattern": "container\\s+name", "flags": "i" },
+          { "kind": "regex", "pattern": "docker\\s+ps", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": { "agent": "docker-expert" },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

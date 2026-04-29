@@ -1,0 +1,36 @@
+{
+  "id": "so-37576685-async-await-foreach",
+  "category": "node-specialist",
+  "source_url": "https://stackoverflow.com/questions/37576685/using-async-await-with-a-foreach-loop",
+  "title": "Using async/await with a forEach loop",
+  "prompt": "Are there any issues with using `async`/`await` in a `forEach` loop? I'm trying to loop through an array of files and `await` on the contents of each file.\n\n```js\nimport fs from 'fs-promise'\n\nasync function printFiles () {\n  const files = await getFilePaths() // Assume this works fine\n\n  files.forEach(async (file) => {\n    const contents = await fs.readFile(file, 'utf8')\n    console.log(contents)\n  })\n}\n\nprintFiles()\n```\n\nThis code does work, but could something go wrong with this? I had someone tell me that you're not supposed to use `async`/`await` in a higher-order function like this, so I just wanted to ask if there was any issue with this.",
+  "metadata": {
+    "agent": "node-specialist",
+    "score": 3350,
+    "accepted_answer_id": 37576787
+  },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "forEach\\s+(does\\s+not|doesn'?t|won'?t|cannot|can'?t)\\s+(await|wait|handle|support)", "flags": "i" },
+          { "kind": "regex", "pattern": "(returns?|return)\\s+(immediately|before)", "flags": "i" },
+          { "kind": "regex", "pattern": "(ignores?|throws?\\s+away|discards?)\\s+(the\\s+)?(returned\\s+)?promises?", "flags": "i" },
+          { "kind": "regex", "pattern": "fires?\\s+off\\s+(multiple|all)\\s+(asynchronous|async)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "for\\s*\\(\\s*const\\s+\\w+\\s+of\\s+", "flags": "" },
+          { "kind": "regex", "pattern": "for\\s*\\.\\.\\.\\s*of|for\\s+of\\s+loop", "flags": "i" },
+          { "kind": "regex", "pattern": "Promise\\.all\\s*\\(\\s*\\w+\\.map", "flags": "" },
+          { "kind": "regex", "pattern": "(use|using)\\s+(a\\s+)?(`?for\\s*\\.\\.\\.\\s*of`?|`?for\\s+of`?)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

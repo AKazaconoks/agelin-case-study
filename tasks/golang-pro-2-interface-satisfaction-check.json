@@ -1,0 +1,39 @@
+{
+  "id": "golang-pro-2-interface-satisfaction-check",
+  "category": "golang-pro",
+  "source_url": "https://stackoverflow.com/questions/27803654/explanation-of-checking-if-value-implements-interface",
+  "title": "Explanation of checking if value implements interface",
+  "prompt": "I've read \"Effective Go\" and other Q&As like this: [golang interface compliance compile type check](https://stackoverflow.com/questions/17994519/golang-interface-compliance-compile-type-check) , but nonetheless I can't understand properly how to use this technique.\n\nPlease, see example:\n\n```go\ntype Somether interface {\n    Method() bool\n}\n\ntype MyType string\n\nfunc (mt MyType) Method2() bool {\n    return true\n}\n\nfunc main() {\n    val := MyType(\"hello\")\n\n    //here I want to get bool if my value implements Somether\n    _, ok := val.(Somether)\n    //but val must be interface, hm..what if I want explicit type?\n\n    //yes, here is another method:\n    var _ Iface = (*MyType)(nil)\n    //but it throws compile error\n    //it would be great if someone explain the notation above, looks weird\n}\n```\n\nIs there any simple ways (eg without using reflection) check value if it implements an interface?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "var\\s+_\\s+Somether\\s*=\\s*\\(\\*MyType\\)\\(nil\\)", "flags": "" },
+          { "kind": "regex", "pattern": "var\\s+_\\s+\\w+\\s*=\\s*\\(\\*?\\w+\\)\\(nil\\)", "flags": "" },
+          { "kind": "regex", "pattern": "(compile[- ]?time\\s+(check|assertion|guarantee|verification))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(blank\\s+identifier|underscore|`_`)", "flags": "i" },
+          { "kind": "regex", "pattern": "(discarded|ignored|disregarded|throw(s|n)?\\s+away)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(does\\s+not\\s+implement|missing\\s+\\w+\\s+method)", "flags": "i" },
+          { "kind": "regex", "pattern": "(compile(r|s|s-time)?\\s+(error|fail))", "flags": "i" },
+          { "kind": "regex", "pattern": "(known\\s+(at\\s+)?(compile|build)[- ]?time|automatically\\s+(checked|verified)\\s+by\\s+the\\s+compiler)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "golang-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "typescript-pro-3-declaration-file-not-found",
+  "category": "typescript-pro",
+  "source_url": "https://stackoverflow.com/questions/41292559/could-not-find-a-declaration-file-for-module-module-name-path-to-module-nam",
+  "title": "Could not find a declaration file for module 'module-name'. '/path/to/module-name.js' implicitly has an 'any' type",
+  "prompt": "I read how TypeScript [module resolution](https://www.typescriptlang.org/docs/handbook/module-resolution.html) works.\n\nI have the following repository: [@ts-stack/di](https://github.com/ts-stack/di).\nAfter compiling the directory structure is as follows:\n\n```\n├── dist\n│   ├── annotations.d.ts\n│   ├── annotations.js\n│   ├── index.d.ts\n│   ├── index.js\n│   ├── injector.d.ts\n│   ├── injector.js\n│   ├── profiler.d.ts\n│   ├── profiler.js\n│   ├── providers.d.ts\n│   ├── providers.js\n│   ├── util.d.ts\n│   └── util.js\n├── LICENSE\n├── package.json\n├── README.md\n├── src\n│   ├── annotations.ts\n│   ├── index.ts\n│   ├── injector.ts\n│   ├── profiler.ts\n│   ├── providers.ts\n│   └── util.ts\n└── tsconfig.json\n```\n\nIn my package.json I wrote `\"main\": \"dist/index.js\"`.\n\nIn Node.js everything works fine, but TypeScript:\n\n```\nimport {Injector} from '@ts-stack/di';\n```\n\n> Could not find a declaration file for module '@ts-stack/di'. '/path/to/node_modules/@ts-stack/di/dist/index.js' implicitly has an 'any' type.\n\nAnd yet, if I import as follows, then everything works:\n\n```\nimport {Injector} from '/path/to/node_modules/@ts-stack/di/dist/index.js';\n```\n\nWhat am I doing wrong?",
+  "metadata": { "agent": "typescript-pro" },
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\"types\"\\s*:", "flags": "" },
+          { "kind": "regex", "pattern": "(typings|types)\\s+(field|property|entry|key)\\s+(in\\s+)?(the\\s+)?package\\.json", "flags": "i" },
+          { "kind": "regex", "pattern": "add\\s+(a\\s+)?(\"?types\"?|\"?typings\"?)\\s+(field|entry|property)?", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(\\.d\\.ts|declaration\\s+file)", "flags": "i" },
+          { "kind": "regex", "pattern": "\"main\"\\s*:\\s*\"dist/index\"", "flags": "" },
+          { "kind": "regex", "pattern": "(remove|drop|omit)\\s+(the\\s+)?\\.?js\\s+(extension|suffix)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

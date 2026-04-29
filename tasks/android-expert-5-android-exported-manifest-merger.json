@@ -1,0 +1,40 @@
+{
+  "id": "so-68554294-android-exported-manifest-merger",
+  "category": "android-expert",
+  "source_url": "https://stackoverflow.com/questions/68554294/androidexported-needs-to-be-explicitly-specified-for-activity-apps-targeting",
+  "title": "android:exported needs to be explicitly specified for <activity>. Apps targeting Android 12 and higher are required to specify",
+  "prompt": "After upgrading to android 12, the application is not compiling. It shows\n\n> \"Manifest merger failed with multiple errors, see logs\"\n\nError showing in Merged manifest:\n\n> Merging Errors:\n> Error: android:exported needs to be explicitly specified for . Apps targeting Android 12 and higher are required to specify an explicit value for `android:exported` when the corresponding component has an intent filter defined. See https://developer.android.com/guide/topics/manifest/activity-element#exported for details. main manifest (this file)\n\nI have set all the activity with `android:exported=\"false\"`. But it is still showing this issue.\n\nMy manifest file declares all my own `<activity>`, `<service>`, `<receiver>`, and `<provider>` components with explicit `android:exported` values, yet the Manifest Merger still fails. The error originates after merging in third-party library manifests (e.g. AndroidX, Firebase, Razorpay, image-cropper, navigation, etc.) that contribute components with `<intent-filter>` but no `android:exported`.\n\nMy gradle config uses `compileSdkVersion 31`, `targetSdkVersion 31`, AGP `com.android.tools.build:gradle:4.2.2`.\n\nExplain why setting `android:exported` only on my own components does not fix the build, and how to actually resolve the merger failure.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(third[- ]?party|library|libraries|dependency|dependencies|transitive)", "flags": "i" },
+          { "kind": "regex", "pattern": "(merged\\s+)?manifest", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "android:exported\\s*=\\s*\"(true|false)\"", "flags": "" },
+          { "kind": "regex", "pattern": "android:exported", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(upgrade|update|bump|raise)\\w*\\s+(to\\s+)?(AGP|android\\s+gradle|gradle\\s+plugin|com\\.android\\.tools\\.build:gradle)", "flags": "i" },
+          { "kind": "regex", "pattern": "AGP\\s*(7\\.|>=\\s*7|version\\s*7)", "flags": "i" },
+          { "kind": "regex", "pattern": "androidx\\.(work|browser|core|appcompat)", "flags": "i" },
+          { "kind": "regex", "pattern": "tools:(node|replace)", "flags": "" },
+          { "kind": "regex", "pattern": "merged\\s+manifest\\s+(tab|view|viewer)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "android-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "php-pro-4-headers-already-sent",
+  "category": "php-pro",
+  "source_url": "https://stackoverflow.com/questions/8028957/how-to-fix-headers-already-sent-error-in-php",
+  "title": "How to fix \"Headers already sent\" error in PHP",
+  "prompt": "When running my script, I am getting several errors like this:\n\n> Warning: Cannot modify header information - headers already sent by (**output started at /some/file.php:12**) in **/some/file.php** on **line 23**\n\nThe lines mentioned in the error messages contain `header()` and `setcookie()` calls.\n\nWhat could be the reason for this? And how to fix it?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(output\\s+(was\\s+)?(already\\s+)?sent|any\\s+output\\s+before|before\\s+(any\\s+)?(output|headers))", "flags": "i" },
+          { "kind": "regex", "pattern": "(headers?\\s+(must\\s+be\\s+)?sent\\s+(first|before|once))", "flags": "i" },
+          { "kind": "regex", "pattern": "(once\\s+(any\\s+)?output\\s+(is\\s+)?(sent|begins|starts))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(whitespace|blank\\s+line|empty\\s+line|space)", "flags": "i" },
+          { "kind": "regex", "pattern": "(BOM|byte[- ]order[- ]mark|UTF-8\\s+BOM)", "flags": "i" },
+          { "kind": "regex", "pattern": "(echo|print|<\\?php|\\?>|closing\\s+(php\\s+)?tag)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(ob_start|ob_end_flush|ob_get_clean|output\\s+buffer(ing)?)", "flags": "i" },
+          { "kind": "regex", "pattern": "(remove\\s+(the\\s+)?closing\\s+(php\\s+)?tag|omit\\s+\\?>|leave\\s+(out|off)\\s+\\?>)", "flags": "i" },
+          { "kind": "regex", "pattern": "(call\\s+header\\(\\)\\s+(first|before)|move\\s+.{0,20}before\\s+(any\\s+)?output)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "php-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

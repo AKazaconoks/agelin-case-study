@@ -1,0 +1,31 @@
+{
+  "id": "so-7575921-illegalstate-onsaveinstancestate",
+  "category": "android-expert",
+  "source_url": "https://stackoverflow.com/questions/7575921/illegalstateexception-can-not-perform-this-action-after-onsaveinstancestate-wit",
+  "title": "IllegalStateException: Can not perform this action after onSaveInstanceState with ViewPager",
+  "prompt": "I'm getting user reports from my app in the market, delivering the following exception:\n\n```\njava.lang.IllegalStateException: Can not perform this action after onSaveInstanceState\nat android.app.FragmentManagerImpl.checkStateLoss(FragmentManager.java:1109)\nat android.app.FragmentManagerImpl.popBackStackImmediate(FragmentManager.java:399)\nat android.app.Activity.onBackPressed(Activity.java:2066)\nat android.app.Activity.onKeyUp(Activity.java:2044)\nat android.view.KeyEvent.dispatch(KeyEvent.java:2529)\nat android.app.Activity.dispatchKeyEvent(Activity.java:2274)\nat com.android.internal.policy.impl.PhoneWindow$DecorView.dispatchKeyEvent(PhoneWindow.java:1803)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat com.android.internal.policy.impl.PhoneWindow$DecorView.superDispatchKeyEvent(PhoneWindow.java:1855)\nat com.android.internal.policy.impl.PhoneWindow.superDispatchKeyEvent(PhoneWindow.java:1277)\nat android.app.Activity.dispatchKeyEvent(Activity.java:2269)\nat com.android.internal.policy.impl.PhoneWindow$DecorView.dispatchKeyEvent(PhoneWindow.java:1803)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat android.widget.TabHost.dispatchKeyEvent(TabHost.java:297)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat android.view.ViewGroup.dispatchKeyEvent(ViewGroup.java:1112)\nat com.android.internal.policy.impl.PhoneWindow$DecorView.superDispatchKeyEvent(PhoneWindow.java:1855)\nat com.android.internal.policy.impl.PhoneWindow.superDispatchKeyEvent(PhoneWindow.java:1277)\nat android.app.Activity.dispatchKeyEvent(Activity.java:2269)\nat com.android.internal.policy.impl.PhoneWindow$DecorView.dispatchKeyEvent(PhoneWindow.java:1803)\nat android.view.ViewRoot.deliverKeyEventPostIme(ViewRoot.java:2880)\nat android.view.ViewRoot.handleFinishedEvent(ViewRoot.java:2853)\nat android.view.ViewRoot.handleMessage(ViewRoot.java:2028)\nat android.os.Handler.dispatchMessage(Handler.java:99)\nat android.os.Looper.loop(Looper.java:132)\nat android.app.ActivityThread.main(ActivityThread.java:4028)\nat java.lang.reflect.Method.invokeNative(Native Method)\nat java.lang.reflect.Method.invoke(Method.java:491)\nat com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:844)\nat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:602)\nat dalvik.system.NativeStart.main(Native Method)\n```\n\nApparently it has something to do with a FragmentManager, which I don't use. The stacktrace doesn't show any of my own classes, so I have no idea where this exception occurs and how to prevent it.\n\nFor the record: I have a tabhost, and in each tab there is a ActivityGroup switching between Activities.\n\nExplain why this IllegalStateException occurs after `onSaveInstanceState` and how to safely commit fragment transactions.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(state\\s+(has\\s+been\\s+)?saved|after\\s+onSaveInstanceState|state\\s+loss)", "flags": "i" },
+          { "kind": "regex", "pattern": "(activity|fragment)\\s+(state)\\s+(loss|saved)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "commitAllowingStateLoss", "flags": "" },
+          { "kind": "regex", "pattern": "onResumeFragments|onPostResume", "flags": "" },
+          { "kind": "regex", "pattern": "(avoid|don't|do\\s+not)\\s+(commit|perform).{0,40}(async|callback|background|onResume)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "android-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "php-pro-5-allowed-memory-exhausted",
+  "category": "php-pro",
+  "source_url": "https://stackoverflow.com/questions/561066/fatal-error-allowed-memory-size-of-134217728-bytes-exhausted",
+  "title": "Fatal Error: Allowed Memory Size of 134217728 Bytes Exhausted",
+  "prompt": "I have a bunch of client point of sale (POS) systems that periodically send new sales data to one centralized database, which stores the data into one big database for report generation.\n\nThe client POS is based on PHPPOS, and I have implemented a module that uses the standard XML-RPC library to send sales data to the service. The server system is built on CodeIgniter, and uses the XML-RPC and XML-RPCS libraries for the webservice component. Whenever I send a lot of sales data (as little as 50 rows from the sales table, and individual rows from sales_items pertaining to each item within the sale) I get the following error:\n\n> Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 54 bytes)\n\n128M is the default value in `php.ini`, but I assume that is a huge number to break. In fact, I have even tried setting this value to 1024M, and all it does is take a longer time to error out.\n\nAs for steps I've taken, I've tried disabling all processing on the server-side, and have rigged it to return a canned response regardless of the input. However, I believe the problem lies in the actual sending of the data. I've even tried disabling the maximum script execution time for PHP, and it still errors out.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "memory_limit", "flags": "i" },
+          { "kind": "regex", "pattern": "ini_set\\s*\\(\\s*['\\\"]memory_limit", "flags": "i" },
+          { "kind": "regex", "pattern": "(php\\.ini|\\.htaccess|php_value)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(memory\\s+leak|leak(ing|s)?|circular\\s+reference|retain(ed|s|ing)?)", "flags": "i" },
+          { "kind": "regex", "pattern": "(unset\\s*\\(|free\\s+memory|gc_collect_cycles|garbage\\s+collect)", "flags": "i" },
+          { "kind": "regex", "pattern": "(batch(es|ing|ed)?|chunk(s|ing|ed)?|stream(ing)?|generator|yield)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(memory_get_usage|memory_get_peak_usage|xdebug|profil(e|er|ing))", "flags": "i" },
+          { "kind": "regex", "pattern": "(load(ing)?\\s+(too\\s+much|all|entire|whole)|fetch(All|_all)?)", "flags": "i" },
+          { "kind": "regex", "pattern": "(loop|recursion|recursive|infinite)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "php-pro"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

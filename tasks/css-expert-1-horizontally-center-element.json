@@ -1,0 +1,39 @@
+{
+  "id": "so-114543-horizontally-center-element",
+  "category": "case-study",
+  "metadata": {
+    "agent": "css-expert"
+  },
+  "source_url": "https://stackoverflow.com/questions/114543/how-can-i-horizontally-center-an-element",
+  "title": "How can I horizontally center an element?",
+  "prompt": "How can I horizontally center a `<div>` within another `<div>` using CSS?\n\n```html\n<div id=\"outer\">\n  <div id=\"inner\">Foo foo</div>\n</div>\n```\n\nWhat is the idiomatic CSS approach, and which technique should I reach for in modern browsers?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "margin\\s*:\\s*0\\s+auto", "flags": "i" },
+          { "kind": "regex", "pattern": "margin(-left|-right)?\\s*:\\s*auto", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "display\\s*:\\s*flex", "flags": "i" },
+          { "kind": "regex", "pattern": "justify-content\\s*:\\s*center", "flags": "i" },
+          { "kind": "regex", "pattern": "flex(box)?", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(set|specify|give|fixed|explicit|defined)\\s+(a\\s+)?width", "flags": "i" },
+          { "kind": "regex", "pattern": "width\\s*:", "flags": "i" },
+          { "kind": "regex", "pattern": "block(-level)?\\s+element", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

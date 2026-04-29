@@ -1,0 +1,51 @@
+{
+  "id": "laravel-specialist-2-specified-key-too-long-767",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/42244541/laravel-migration-error-syntax-error-or-access-violation-1071-specified-key-wa",
+  "title": "Laravel Migration Error: Syntax error or access violation: 1071 Specified key was too long; max key length is 767 bytes",
+  "prompt": "**Migration error on Laravel 5.4 with `php artisan make:auth`**\n\n> [Illuminate\\Database\\QueryException]\n> SQLSTATE[42000]: Syntax error or access violation: 1071 Specified key was too long; max key length is 767 bytes (SQL: alter table `users` add unique `users_email_unique`(`email`))\n>\n> [PDOException]\n> SQLSTATE[42000]: Syntax error or access violation: 1071 Specified key was too long; max key length is 767 bytes\n\nWhy does running the default Laravel migrations produce this error, and what is the recommended fix?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "Schema::defaultStringLength\\s*\\(\\s*191\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "defaultStringLength\\s*\\(\\s*191", "flags": "" },
+          { "kind": "regex", "pattern": "default\\s+string\\s+length.*191", "flags": "is" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "AppServiceProvider", "flags": "" },
+          { "kind": "regex", "pattern": "boot\\s*\\(\\s*\\)", "flags": "" },
+          { "kind": "regex", "pattern": "app/Providers/AppServiceProvider", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "utf8mb4", "flags": "i" },
+          { "kind": "regex", "pattern": "4\\s*bytes?\\s+per\\s+character", "flags": "i" },
+          { "kind": "regex", "pattern": "(MySQL|MariaDB).*(5\\.7\\.7|10\\.2\\.2|older)", "flags": "is" },
+          { "kind": "regex", "pattern": "(255\\s*\\*\\s*4|1020\\s*bytes|767\\s*byte)", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "use\\s+Illuminate\\\\\\\\Support\\\\\\\\Facades\\\\\\\\Schema", "flags": "" },
+          { "kind": "regex", "pattern": "Illuminate\\\\Support\\\\Facades\\\\Schema", "flags": "" },
+          { "kind": "regex", "pattern": "use\\s+Schema\\s*;", "flags": "" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "laravel-specialist",
+    "specialty_match": "Laravel migrations — the canonical Laravel 5.4+ utf8mb4 / 767-byte index limit error. Fix is `Schema::defaultStringLength(191)` in AppServiceProvider::boot(). Operational, Laravel-specific (Schema facade, AppServiceProvider boot lifecycle).",
+    "votes": 349
+  }
+}

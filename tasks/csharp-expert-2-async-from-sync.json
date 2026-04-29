@@ -1,0 +1,42 @@
+{
+  "id": "so-9343594-async-from-sync",
+  "category": "csharp-expert",
+  "source_url": "https://stackoverflow.com/questions/9343594/how-to-call-asynchronous-method-from-synchronous-method-in-c",
+  "title": "How to call asynchronous method from synchronous method in C#?",
+  "prompt": "I have a `public async Task Foo()` method that I want to call from a synchronous method. So far all I have seen from MSDN documentation is calling `async` methods via `async` methods, but my whole program is not built with `async` methods.\n\nIs this even possible?\n\nHere's one example of calling these methods from an asynchronous method:\n[Walkthrough: Accessing the Web by Using Async and Await (C# and Visual Basic)](https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2012/hh300224(v=vs.110))\n\nNow I'm looking into calling these `async` methods from synchronous methods.",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "GetAwaiter\\(\\)\\.GetResult\\(\\)", "flags": "" },
+          { "kind": "regex", "pattern": "\\.Result(\\b|\\s|;)", "flags": "" },
+          { "kind": "regex", "pattern": "\\.Wait\\(\\)", "flags": "" },
+          { "kind": "regex", "pattern": "Task\\.Run\\(", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "deadlock", "flags": "i" },
+          { "kind": "regex", "pattern": "synchronization\\s*context", "flags": "i" },
+          { "kind": "regex", "pattern": "(UI|WinForms|WPF|ASP\\.NET)\\s+(thread|context)", "flags": "i" },
+          { "kind": "regex", "pattern": "ConfigureAwait\\(\\s*false\\s*\\)", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "async\\s+all\\s+the\\s+way", "flags": "i" },
+          { "kind": "regex", "pattern": "(don't|do\\s+not|avoid)\\s+block(ing)?", "flags": "i" },
+          { "kind": "regex", "pattern": "(prefer|recommend|best\\s+practice)[^\\.]{0,80}(async|await)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "csharp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

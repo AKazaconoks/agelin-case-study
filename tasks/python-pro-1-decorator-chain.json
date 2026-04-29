@@ -1,0 +1,103 @@
+{
+  "id": "python-pro-1-decorator-chain",
+  "category": "python-pro",
+  "source_url": "https://stackoverflow.com/questions/739654/how-to-make-function-decorators-and-chain-them",
+  "title": "How do I make function decorators and chain them together?",
+  "prompt": "How do I make function decorators and chain them together?\n\nHow do I make two decorators in Python that would do the following?\n\n```\n@make_bold\n@make_italic\ndef say():\n   return \"Hello\"\n```\n\nCalling `say()` should return:\n\n```\n\"<b><i>Hello</i></b>\"\n```",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "def\\s+make_bold",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "def\\s+make_italic",
+            "flags": ""
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "def\\s+\\w*wrap\\w*\\s*\\(",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "def\\s+wrapper\\s*\\(",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "return\\s+wrapper",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "def\\s+\\w+\\s*\\(\\s*(func|fn|f)\\s*\\)",
+            "flags": ""
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "<b>.*<i>",
+            "flags": "is"
+          },
+          {
+            "kind": "regex",
+            "pattern": "\\\"<b>\\\"\\s*\\+",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "f?['\\\"]<b>",
+            "flags": ""
+          }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          {
+            "kind": "regex",
+            "pattern": "@make_bold\\s*[\\r\\n]+\\s*@make_italic",
+            "flags": ""
+          },
+          {
+            "kind": "regex",
+            "pattern": "(bottom[-\\s]?up|inside[-\\s]?out|innermost\\s+first|closest\\s+to\\s+the\\s+function)",
+            "flags": "i"
+          },
+          {
+            "kind": "regex",
+            "pattern": "(applied|applies)\\s+(in\\s+)?(reverse|bottom)",
+            "flags": "i"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "python-pro",
+    "specialty_match": "Decorator chaining is a core advanced-Python feature explicitly listed in the python-pro 'Advanced Features' competency (decorators, generators, context managers).",
+    "votes": 3202
+  },
+  "budget": {
+    "maxTokens": 3500,
+    "maxCostUsd": 0.04,
+    "maxDurationSec": 60,
+    "maxToolCalls": 2
+  }
+}

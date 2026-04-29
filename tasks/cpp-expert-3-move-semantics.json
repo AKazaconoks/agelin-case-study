@@ -1,0 +1,39 @@
+{
+  "id": "so-3106110-move-semantics",
+  "category": "cpp-expert",
+  "source_url": "https://stackoverflow.com/questions/3106110/what-is-move-semantics",
+  "title": "What is move semantics?",
+  "prompt": "I've just finished listening to the Software Engineering radio [podcast interview with Scott Meyers](http://www.se-radio.net/2010/04/episode-159-c-0x-with-scott-meyers/) regarding [C++11](http://en.wikipedia.org/wiki/C++11). Most of the new features made sense to me, with the exception of one. I still don't get *move semantics*... What is it exactly?",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "rvalue\\s+reference", "flags": "i" },
+          { "kind": "regex", "pattern": "&&", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(transfer(s|ring)?\\s+(of\\s+)?(ownership|resources?))", "flags": "i" },
+          { "kind": "regex", "pattern": "(steal(s|ing)?|pilfer(s|ing)?|takes?\\s+over)\\s+(the\\s+)?(resources?|guts|innards|memory|pointer)", "flags": "i" },
+          { "kind": "regex", "pattern": "(avoid(s|ing)?\\s+(an?\\s+)?(deep\\s+)?(copy|copies))", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(move\\s+constructor|move\\s+assignment)", "flags": "i" },
+          { "kind": "regex", "pattern": "std::move", "flags": "" },
+          { "kind": "regex", "pattern": "(temporary|rvalue|expiring|about\\s+to\\s+(be\\s+destroyed|disappear|die))", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "agent": "cpp-expert"
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 }
+}

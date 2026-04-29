@@ -1,0 +1,50 @@
+{
+  "id": "laravel-specialist-5-supervisord-queue-worker",
+  "category": "case-study",
+  "source_url": "https://stackoverflow.com/questions/45224707/install-and-configure-supervisord-on-centos-7-to-run-laravel-queues-permanently",
+  "title": "Install and configure supervisord on centos 7 to run Laravel queues permanently",
+  "prompt": "I want to use Laravel queue system in my project and I want to run **php artisan queue:work** permanently on server's background, I did some searches about this and I found a command line which can run it even after quit from ssh terminal but It can be down in some cases and can make terrible problems for me. So after a while I found out that there is a package named Supervisord which can restart command even after server is rebooted. So I want to ask someone to help from 0 to 100 step by step how to install Supervisord and configure it on centos 7 and after that set the queue command line. Thank you so much..",
+  "assertion": {
+    "kind": "all-of",
+    "assertions": [
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "\\[program:[\\w-]+\\]", "flags": "" },
+          { "kind": "regex", "pattern": "\\[program:laravel-worker\\]", "flags": "" },
+          { "kind": "regex", "pattern": "supervisord?\\.conf|/etc/supervisord?", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "command\\s*=.*artisan\\s+queue:work", "flags": "i" },
+          { "kind": "regex", "pattern": "php\\s+.*artisan\\s+queue:work", "flags": "i" },
+          { "kind": "regex", "pattern": "queue:work", "flags": "" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "autorestart\\s*=\\s*true", "flags": "i" },
+          { "kind": "regex", "pattern": "autostart\\s*=\\s*true", "flags": "i" },
+          { "kind": "regex", "pattern": "numprocs\\s*=", "flags": "i" }
+        ]
+      },
+      {
+        "kind": "any-of",
+        "assertions": [
+          { "kind": "regex", "pattern": "(yum\\s+install\\s+supervisor|easy_install\\s+supervisor|apt(-get)?\\s+install\\s+supervisor|dnf\\s+install\\s+supervisor)", "flags": "i" },
+          { "kind": "regex", "pattern": "(systemctl\\s+(enable|restart|start)\\s+supervisord?|service\\s+supervisord?\\s+(start|restart))", "flags": "i" },
+          { "kind": "regex", "pattern": "supervisorctl\\s+(reread|update|start|restart)", "flags": "i" }
+        ]
+      }
+    ]
+  },
+  "budget": { "maxTokens": 3500, "maxCostUsd": 0.04, "maxDurationSec": 60, "maxToolCalls": 2 },
+  "metadata": {
+    "agent": "laravel-specialist",
+    "specialty_match": "Laravel queue system — keeping `queue:work` alive in production via Supervisor (the canonical Laravel-recommended approach). Operational, covers queue worker lifecycle, Supervisor program block, autorestart semantics.",
+    "votes": 42
+  }
+}
